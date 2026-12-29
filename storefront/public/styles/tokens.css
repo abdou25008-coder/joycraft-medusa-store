@@ -1,0 +1,117 @@
+/* JoyCraft Pet Products — Design Tokens (Single Source of Truth) */
+/* Palette anchored to the official JoyCraft circular emblem & hero banner */
+
+:root {
+  /* Brand primitives */
+  --jc-navy-950: #081229;
+  --jc-navy-900: #0d1b3e;
+  --jc-navy-800: #162a5b;
+  --jc-navy-700: #213c7d;
+
+  --jc-cream-50: #fffdf9;
+  --jc-cream-100: #fff8ee;
+  --jc-cream-200: #f6ecdb;
+  --jc-cream-300: #e9dac2;
+
+  --jc-gold-400: #fbbf24;
+  --jc-gold-500: #f59e0b;
+  --jc-gold-600: #d97706;
+  --jc-gold-900: #451a03;
+
+  --jc-berry-500: #ec4899;
+  --jc-berry-600: #db2777;
+  --jc-berry-700: #be185d;
+
+  --jc-sky-500: #0ea5e9;
+  --jc-sky-600: #0284c7;
+  --jc-sky-700: #0369a1;
+
+  --jc-mint-600: #15803d;
+  --jc-mint-100: #dcfce7;
+  --jc-danger-600: #b91c1c;
+  --jc-danger-100: #fee2e2;
+
+  /* Neutrals */
+  --jc-ink-900: #0f172a;
+  --jc-ink-700: #334155;
+  --jc-ink-600: #475569;
+  --jc-ink-500: #64748b;
+  --jc-white: #ffffff;
+
+  /* Semantic tokens */
+  --surface-page: var(--jc-cream-50);
+  --surface-subtle: var(--jc-cream-100);
+  --surface-card: var(--jc-white);
+  --surface-inverse: var(--jc-navy-900);
+  --surface-inverse-elevated: var(--jc-navy-800);
+
+  --text-primary: var(--jc-navy-900);
+  --text-secondary: var(--jc-ink-700);
+  --text-muted: var(--jc-ink-600);
+  --text-inverse: var(--jc-white);
+  --text-inverse-muted: #cbd5e1;
+
+  --border-subtle: rgba(13, 27, 62, 0.12);
+  --border-strong: rgba(13, 27, 62, 0.24);
+  --border-inverse: rgba(255, 255, 255, 0.16);
+
+  --action-primary-bg: var(--jc-navy-900);
+  --action-primary-hover: var(--jc-navy-800);
+  --action-primary-text: var(--jc-white);
+
+  --action-accent-bg: var(--jc-gold-400);
+  --action-accent-hover: var(--jc-gold-500);
+  --action-accent-text: var(--jc-navy-950);
+
+  --action-destructive-bg: var(--jc-danger-600);
+  --action-destructive-text: var(--jc-white);
+
+  --focus-ring: var(--jc-sky-600);
+
+  /* Typography */
+  --font-display: "Fredoka", "Cairo", system-ui, -apple-system, sans-serif;
+  --font-body: "Nunito", "Cairo", system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.35rem;
+  --text-hero: clamp(2.4rem, 5.2vw, 4.1rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 9999px;
+
+  /* Elevation (restraint: flat cards with hairline border, shadow only on overlays/popovers) */
+  --shadow-sm: 0 2px 8px rgba(13, 27, 62, 0.06);
+  --shadow-md: 0 12px 28px rgba(13, 27, 62, 0.12);
+  --shadow-lg: 0 24px 60px rgba(8, 18, 41, 0.24);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 360ms;
+
+  /* Layout */
+  --container-max: 1240px;
+}
