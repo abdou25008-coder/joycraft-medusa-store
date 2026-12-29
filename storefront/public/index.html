@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JoyCraft Pet Store | Playful Gear &amp; Care Crafted for Every Happy Pet</title>
+  <meta name="description" content="Official JoyCraft Pet Products storefront powered by Medusa.js v2 open-source headless commerce. Enrichment toys, orthopedic beds, bird kits, and organic pet care." />
+  <link rel="icon" type="image/jpeg" href="./brand/joycraft-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="announcement-bar" role="status">
+    <span class="highlight" data-i18n="announcement">Free US Shipping on orders over $50 | Powered by Medusa.js v2 Open Commerce</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="JoyCraft Home">
+        <img src="./brand/joycraft-logo.jpg" alt="JoyCraft Logo" class="brand-logo" width="46" height="46" />
+        <span class="brand-text">
+          <span class="brand-name">JoyCraft</span>
+          <span class="brand-tagline">Crafting Joy, One Story at a Time</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#catalog" data-i18n="navShop">Shop</a>
+        <a href="#story" data-i18n="navStory">Our Story</a>
+        <a href="#promise" data-i18n="navPromise">Quality Promise</a>
+        <a href="#newsletter" data-i18n="navJoin">JoyClub</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="langToggleBtn" class="icon-btn" aria-label="Switch language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+          <span data-i18n="langLabel">AR</span>
+        </button>
+
+        <button type="button" id="cartOpenBtn" class="icon-btn cart-btn" aria-label="Open shopping cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span data-i18n="cart">Cart</span>
+          <span id="headerCartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="JoyCraft Featured Showcase">
+      <img src="./brand/joycraft-hero.jpg" alt="JoyCraft pets banner with dog, cat, parrot, bunny, duckling, and octopus" class="hero-bg" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-eyebrow" data-i18n="heroEyebrow">JoyCraft Official Pet Store</span>
+          <h1 class="hero-title" data-i18n="heroTitle">Playful Gear &amp; Care Crafted for Every Happy Pet</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            From enrichment puzzles for clever dogs to orthopedic cloud loungers for curious cats, birds, and bunnies, built on Medusa.js v2 open commerce.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-accent" data-i18n="heroCtaPrimary">Shop Bestsellers</a>
+            <a href="#story" class="btn btn-inverse-outline" data-i18n="heroCtaSecondary">Our Brand Story</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-value" data-i18n="metric1">100%</div>
+              <div class="metric-label" data-i18n="metric1Label">Pet-safe materials</div>
+            </div>
+            <div>
+              <div class="metric-value" data-i18n="metric2">4.9/5</div>
+              <div class="metric-label" data-i18n="metric2Label">Pet parent rating</div>
+            </div>
+            <div>
+              <div class="metric-value" data-i18n="metric3">48h</div>
+              <div class="metric-label" data-i18n="metric3Label">Fast US dispatch</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Featured Product">
+          <img src="./products/puzzle-toy.jpg" alt="Golden Joy Interactive Puzzle Toy" />
+          <div class="hero-card-meta">
+            <div>
+              <div style="font-size:0.72rem;font-weight:800;color:var(--jc-gold-400);text-transform:uppercase;letter-spacing:0.06em" data-i18n="featuredTag">Flagship Pick</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem" data-i18n="featuredTitle">Golden Joy Puzzle</div>
+              <div style="font-size:0.8rem;color:var(--text-inverse-muted)" data-i18n="featuredSub">Level 1 &amp; Level 2</div>
+            </div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:1.35rem;color:var(--jc-gold-400)">$24.99</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="categoriesHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="catKicker">Browse by Companion</span>
+          <h2 id="categoriesHeading" class="section-title" data-i18n="catTitle">Shop Every Paw, Feather &amp; Whisker</h2>
+          <p class="section-desc" data-i18n="catDesc">Pick your pet family to jump straight to vet-approved toys, beds, and daily care essentials.</p>
+        </div>
+        <div id="categoryGrid" class="category-grid"></div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section section-subtle" aria-labelledby="catalogHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="prodKicker">Medusa v2 Live Catalog</span>
+          <h2 id="catalogHeading" class="section-title" data-i18n="prodTitle">Curated JoyCraft Favorites</h2>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" type="search" class="search-input" placeholder="Search toys, loungers, birds, care kits..." data-i18n-placeholder="searchPlaceholder" aria-label="Search products" />
+          </div>
+
+          <div id="sortDropdown" class="sort-dropdown">
+            <button type="button" id="sortTrigger" class="sort-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span id="sortTriggerLabel">Sort: Featured</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul id="sortMenu" class="sort-menu" role="listbox" hidden>
+              <li class="sort-option" role="option" data-value="featured" aria-selected="true"><span>Sort: Featured</span></li>
+              <li class="sort-option" role="option" data-value="price-asc" aria-selected="false"><span>Price: Low to High</span></li>
+              <li class="sort-option" role="option" data-value="price-desc" aria-selected="false"><span>Price: High to Low</span></li>
+              <li class="sort-option" role="option" data-value="rating" aria-selected="false"><span>Top Rated</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="api-status-row">
+          <span id="apiStatusBadge" class="status-badge">Catalog Ready: JoyCraft Seed Mirror (Connect Medusa URL for live checkout)</span>
+          <span id="resultCount">Showing 6 products</span>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="story" class="section" aria-labelledby="storyHeading">
+      <div class="container story-grid">
+        <div class="story-media">
+          <img src="./brand/joycraft-cover.jpg" alt="JoyCraft family of pets" loading="lazy" />
+        </div>
+        <div>
+          <span class="section-kicker" data-i18n="storyKicker">Crafting Joy, One Story at a Time</span>
+          <h2 id="storyHeading" class="section-title" style="margin-top:0.4rem" data-i18n="storyTitle">Born from JoyCraft Stories, Built for Real Homes</h2>
+          <p class="section-desc" style="margin-top:0.8rem" data-i18n="storyBody">
+            Every JoyCraft product begins with one simple question: does this spark curiosity, comfort, and deeper trust between you and your pet? Our open-source Medusa.js v2 store keeps pricing transparent and checkout effortless.
+          </p>
+          <ul class="story-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="storyBullet1">Non-toxic, BPA-free, vegetable-dyed enrichment materials.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="storyBullet2">Designed around real animal behavior for dogs, cats, birds, and small pets.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="storyBullet3">Open headless commerce architecture powered by Medusa.js v2.</span>
+            </li>
+          </ul>
+          <a href="#catalog" class="btn btn-primary" data-i18n="heroCtaPrimary">Shop Bestsellers</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="promise" class="section section-subtle" aria-label="Trust Promises">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="trust1Title">Fast Tracked Delivery</h3>
+              <p data-i18n="trust1Body">Orders dispatch within 48 hours with free shipping above $50.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="trust2Title">Vet-Approved Safety</h3>
+              <p data-i18n="trust2Body">Every material is selected for safe chewing, digging, and resting.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="trust3Title">30-Day Joy Guarantee</h3>
+              <p data-i18n="trust3Body">If your pet is not thrilled, exchange or return hassle-free.</p>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="trust4Title">Secure Headless Checkout</h3>
+              <p data-i18n="trust4Body">Powered by Medusa.js v2 API with modular payment and order tracking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="section" aria-labelledby="newsHeading">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <h2 id="newsHeading" class="section-title" style="color:var(--text-inverse)" data-i18n="newsTitle">Join the JoyCraft Club</h2>
+            <p style="color:var(--text-inverse-muted);margin:0.5rem 0 0" data-i18n="newsBody">Get 15% off your first order plus weekly enrichment guides and early drops.</p>
+          </div>
+          <div>
+            <form id="newsletterForm" class="newsletter-form">
+              <label for="newsletterEmail" class="sr-only">Email address</label>
+              <input id="newsletterEmail" type="email" required class="newsletter-input" placeholder="Enter your email address" data-i18n-placeholder="newsPlaceholder" />
+              <button type="submit" class="btn btn-accent" data-i18n="newsBtn">Claim 15% Off</button>
+            </form>
+            <p id="newsletterMsg" class="newsletter-msg" style="margin-top:0.6rem" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link" style="margin-bottom:0.75rem">
+            <img src="./brand/joycraft-logo.jpg" alt="JoyCraft Logo" class="brand-logo" width="42" height="42" />
+            <span class="brand-name" style="color:var(--text-inverse)">JoyCraft</span>
+          </div>
+          <p style="font-size:0.875rem;max-width:34ch;margin:0" data-i18n="footerTag">
+            Playful, vet-conscious pet essentials inspired by JoyCraft storytelling.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="navShop">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="#catalog">Dogs &amp; Puzzles</a></li>
+            <li><a href="#catalog">Cats &amp; Loungers</a></li>
+            <li><a href="#catalog">Birds &amp; Foraging</a></li>
+            <li><a href="#catalog">Small Pets &amp; Care</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/medusajs/medusa" target="_blank" rel="noopener noreferrer">Medusa.js v2 Engine</a></li>
+            <li><a href="#promise">Quality Promise</a></li>
+            <li><a href="#story">Brand Story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Support</h3>
+          <ul class="footer-links">
+            <li><a href="#newsletter">JoyClub Rewards</a></li>
+            <li><span>support@joycraft.shop</span></li>
+            <li><span>Austin, Texas</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 JoyCraft Pet Store. Built with Medusa.js v2 Open Source Commerce.</span>
+        <span>Crafting Joy, One Story at a Time.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="overlayBackdrop" class="overlay-backdrop" aria-hidden="true"></div>
+
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-header">
+      <h2 id="cartDrawerTitle" class="drawer-title" data-i18n="drawerTitle">Your JoyCraft Bag</h2>
+      <button type="button" id="cartCloseBtn" class="icon-btn" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="shipping-progress">
+      <div id="shippingText">Free US Shipping at $50</div>
+      <div class="progress-track"><div id="shippingFill" class="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div id="cartItemsContainer" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div id="checkoutSuccessBox" class="checkout-success" hidden></div>
+      <div class="subtotal-row">
+        <span data-i18n="subtotal">Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button type="button" id="checkoutBtn" class="btn btn-accent" disabled data-i18n="checkoutBtn">Place Demo Order</button>
+    </div>
+  </aside>
+
+  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" id="modalCloseBtn" class="icon-btn modal-close" aria-label="Close product details">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="modal-grid">
+      <div class="modal-media">
+        <img id="modalImg" src="./products/puzzle-toy.jpg" alt="" />
+      </div>
+      <div class="modal-content">
+        <span id="modalSku" style="font-size:0.75rem;font-weight:800;color:var(--text-muted);letter-spacing:0.06em"></span>
+        <h2 id="modalTitle" style="font-family:var(--font-display);margin:0;line-height:1.2"></h2>
+        <div id="modalPrice" style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--jc-navy-900)"></div>
+        <p id="modalDesc" style="margin:0;font-size:0.95rem;color:var(--text-secondary)"></p>
+        <div style="margin-top:0.5rem">
+          <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em" data-i18n="chooseVariant">Choose Option</div>
+          <div id="modalVariants" class="variant-group"></div>
+        </div>
+        <button type="button" id="modalAddBtn" class="btn btn-primary" style="margin-top:auto" data-i18n="addToCart">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
