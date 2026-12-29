@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: joycraft-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-joycraft}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-production}
+      POSTGRES_DB: ${POSTGRES_DB:-joycraft_medusa}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-joycraft} -d ${POSTGRES_DB:-joycraft_medusa}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    container_name: joycraft-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "6379:6379"
+
+  medusa-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: joycraft-medusa-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-joycraft}:${POSTGRES_PASSWORD:-change-me-in-production}@postgres:5432/${POSTGRES_DB:-joycraft_medusa}
+      REDIS_URL: redis://redis:6379
+      STORE_CORS: ${STORE_CORS:-http://localhost:8000,https://joycraft.shop}
+      ADMIN_CORS: ${ADMIN_CORS:-http://localhost:9000,https://admin.joycraft.shop}
+      AUTH_CORS: ${AUTH_CORS:-http://localhost:8000,http://localhost:9000,https://joycraft.shop,https://admin.joycraft.shop}
+      JWT_SECRET: ${JWT_SECRET:-replace-with-strong-random-jwt-secret}
+      COOKIE_SECRET: ${COOKIE_SECRET:-replace-with-strong-random-cookie-secret}
+      NODE_ENV: production
+      PORT: 9000
+    ports:
+      - "9000:9000"
+
+  storefront:
+    build:
+      context: ./storefront
+      dockerfile: Dockerfile
+    container_name: joycraft-storefront
+    restart: unless-stopped
+    depends_on:
+      - medusa-backend
+    environment:
+      NEXT_PUBLIC_MEDUSA_BACKEND_URL: ${NEXT_PUBLIC_MEDUSA_BACKEND_URL:-http://localhost:9000}
+      NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY:-}
+      NODE_ENV: production
+      PORT: 8000
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
+  redis_data:
