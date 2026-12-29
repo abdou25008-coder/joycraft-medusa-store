@@ -1,0 +1,7 @@
+{
+  "worker_name": "joycraft-store",
+  "kv_namespace": "JOYCRAFT_DB",
+  "kv_id": "d75ce5c50ecf4e2dbd8561db18b080df",
+  "version_id": "c2206a0e-1fa8-47c1-a2a3-1d04438c6222",
+  "live_url": "https://joycraft-store.abdou25008.workers.dev/"
+}
