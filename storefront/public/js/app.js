@@ -790,10 +790,12 @@
 
     $("#checkoutBtn").addEventListener("click", async () => {
       if (!state.cart.length) return;
+      const errBox = $("#checkoutErrorBox");
       if (!state.checkoutOpen) {
         state.checkoutOpen = true;
         $("#checkoutFormWrap").hidden = false;
         $("#checkoutBtn").textContent = t("placeOrderBtn");
+        if (errBox) errBox.style.display = "none";
         renderPaymentMethods();
         return;
       }
@@ -802,9 +804,37 @@
         name: $("#coName").value.trim(),
         email: $("#coEmail").value.trim(),
         phone: $("#coPhone").value.trim(),
-        address: $("#coAddress").value.trim(),
+        country: $("#coCountry").value.trim(),
+        state: $("#coState").value.trim(),
+        city: $("#coCity").value.trim(),
+        postalCode: $("#coPostal").value.trim(),
+        addressLine1: $("#coAddress1").value.trim(),
+        addressLine2: $("#coAddress2").value.trim(),
+        notes: $("#coNotes").value.trim(),
       };
-      let ref = `JC-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      const isAr = state.lang === "ar";
+      const missing = [];
+      if (customer.name.length < 3) missing.push(isAr ? "الاسم الكامل" : "Full Name");
+      if (!customer.email.includes("@")) missing.push(isAr ? "البريد الإلكتروني" : "Valid Email");
+      if (customer.phone.replace(/\D/g, "").length < 7) missing.push(isAr ? "رقم الهاتف بمفتاح الدولة" : "Phone Number");
+      if (!customer.country) missing.push(isAr ? "الدولة" : "Country");
+      if (!customer.state) missing.push(isAr ? "الولاية / المحافظة" : "State / Province");
+      if (!customer.city) missing.push(isAr ? "المدينة" : "City");
+      if (!customer.postalCode) missing.push(isAr ? "الرمز البريدي" : "ZIP / Postal Code");
+      if (customer.addressLine1.length < 4) missing.push(isAr ? "الشارع ورقم المبنى" : "Street Address");
+
+      if (missing.length) {
+        errBox.textContent = isAr
+          ? `يرجى استكمال بيانات الشحن المطلوبة: ${missing.join("، ")}`
+          : `Please complete required shipping fields: ${missing.join(", ")}`;
+        errBox.style.display = "block";
+        return;
+      }
+      errBox.style.display = "none";
+
+      $("#checkoutBtn").disabled = true;
+      let ref = "";
       if (apiBase() && state.liveConnected) {
         try {
           const res = await fetch(`${apiBase()}/store/orders`, {
@@ -816,14 +846,24 @@
               customer,
             }),
           });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.order?.id) ref = data.order.id;
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            errBox.textContent = data.error || (isAr ? "تعذر تسجيل الطلب، تأكد من البيانات." : "Could not submit order.");
+            errBox.style.display = "block";
+            $("#checkoutBtn").disabled = false;
+            return;
           }
+          ref = data.order?.id || "";
         } catch {
-          // keep local confirmation ref
+          errBox.textContent = isAr ? "تعذر الاتصال بالسيرفر، حاول مرة أخرى." : "Network error, please retry.";
+          errBox.style.display = "block";
+          $("#checkoutBtn").disabled = false;
+          return;
         }
+      } else {
+        ref = `JC-${Math.floor(100000 + Math.random() * 900000)}`;
       }
+
       $("#checkoutSuccessBox").textContent = `${t("checkoutDone")} ${ref}`;
       $("#checkoutSuccessBox").hidden = false;
       state.cart = [];
