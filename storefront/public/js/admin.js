@@ -337,6 +337,25 @@
     });
   }
 
+  function formatShippingLabel(o) {
+    const c = o.customer || {};
+    const addr = c.addressLine1 || c.address || "";
+    const items = (o.items || []).map((it) => `${it.titleEn || it.titleAr} x${it.qty} (${it.sku || "-"})`).join(" | ");
+    return [
+      `Order: ${o.id} | Total: $${Number(o.total || 0).toFixed(2)} | Payment: ${o.payment_method || "cod"}`,
+      `Name: ${c.name || "-"}`,
+      `Phone: ${c.phone || "-"}`,
+      `Email: ${c.email || "-"}`,
+      `Address: ${addr}${c.addressLine2 ? ", " + c.addressLine2 : ""}`,
+      `City/State/ZIP: ${c.city || "-"}, ${c.state || "-"} ${c.postalCode || "-"}`,
+      `Country: ${c.country || "-"}`,
+      c.notes ? `Courier Notes: ${c.notes}` : null,
+      `Items: ${items}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
+
   function renderOrders() {
     const list = $("#adminOrdersList");
     if (!state.orders.length) {
@@ -350,9 +369,23 @@
       const itemsText = (o.items || [])
         .map((it) => `${it.titleAr || it.titleEn} x${it.qty} (${formatMoney(it.price)})`)
         .join(" | ");
-      const cust = o.customer || {};
-      const custLine = cust.name || cust.phone || cust.email ? `${cust.name || ""} | ${cust.phone || ""} | ${cust.email || ""} | ${cust.address || ""}` : "";
+      const c = o.customer || {};
+      const hasCustomer = Boolean(c.name || c.phone || c.email || c.addressLine1 || c.address);
       const dateStr = o.created_at ? new Date(o.created_at).toLocaleString("ar-EG") : "";
+      const addrHtml = hasCustomer
+        ? `<div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:0.75rem;padding:0.75rem;font-size:0.82rem;display:grid;gap:0.25rem">
+            <div style="font-weight:800;color:var(--jc-navy-900);margin-bottom:0.2rem">بيانات الشحن والعميل (جاهزة لشركة الشحن)</div>
+            <div><strong>الاسم:</strong> ${c.name || "-"}</div>
+            <div><strong>الهاتف / واتساب:</strong> <span dir="ltr">${c.phone || "-"}</span></div>
+            <div><strong>البريد:</strong> <span dir="ltr">${c.email || "-"}</span></div>
+            <div><strong>الدولة / الولاية / المدينة:</strong> ${c.country || "-"} | ${c.state || "-"} | ${c.city || "-"}</div>
+            <div><strong>الرمز البريدي:</strong> <span dir="ltr">${c.postalCode || "-"}</span></div>
+            <div><strong>العنوان التفصيلي:</strong> ${c.addressLine1 || c.address || "-"}${c.addressLine2 ? " — " + c.addressLine2 : ""}</div>
+            ${c.notes ? `<div><strong>ملاحظات للمندوب:</strong> ${c.notes}</div>` : ""}
+            <div style="margin-top:0.35rem"><button type="button" class="btn btn-secondary btn-sm copy-label-btn">نسخ بوليصة الشحن</button></div>
+          </div>`
+        : `<div style="background:var(--surface-subtle);border:1px solid var(--border-subtle);border-radius:0.65rem;padding:0.6rem 0.85rem;font-size:0.78rem;color:var(--text-muted)">طلب تجريبي سابق (تم قبل تفعيل نموذج بيانات الشحن الإلزامي). جميع الطلبات الجديدة تتطلب الآن كامل بيانات الشحن.</div>`;
+
       card.innerHTML = `
         <div class="order-head">
           <div>
@@ -365,10 +398,23 @@
             <strong>${formatMoney(o.total)}</strong>
           </div>
         </div>
-        ${custLine ? `<div style="font-size:0.8rem;color:var(--text-primary);font-weight:700">${custLine}</div>` : ""}
-        <div style="font-size:0.84rem;color:var(--text-secondary)">${itemsText}</div>
+        ${addrHtml}
+        <div style="font-size:0.84rem;color:var(--text-secondary)"><strong>المنتجات:</strong> ${itemsText}</div>
         <div class="pill-group status-group"></div>
       `;
+
+      const copyBtn = card.querySelector(".copy-label-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(formatShippingLabel(o));
+            showToast(`تم نسخ بوليصة الشحن للطلب ${o.id}`);
+          } catch {
+            showToast("تعذر النسخ التلقائي");
+          }
+        });
+      }
+
       const sg = card.querySelector(".status-group");
       ORDER_STATUSES.forEach((st) => {
         const b = document.createElement("button");
@@ -716,6 +762,29 @@
     $("#refreshOrdersBtn").addEventListener("click", async () => {
       await loadAll();
       showToast("تم تحديث الطلبات");
+    });
+
+    $("#exportOrdersCsvBtn").addEventListener("click", () => {
+      if (!state.orders.length) {
+        showToast("لا توجد طلبات للتصدير");
+        return;
+      }
+      const cols = ["OrderID", "Date", "Status", "Payment", "TotalUSD", "Name", "Phone", "Email", "Country", "State", "City", "PostalCode", "AddressLine1", "AddressLine2", "Notes", "Items"];
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = state.orders.map((o) => {
+        const c = o.customer || {};
+        const items = (o.items || []).map((it) => `${it.sku || ""} ${it.titleEn || it.titleAr} x${it.qty}`).join("; ");
+        return [o.id, o.created_at, o.status, o.payment_method, o.total, c.name, c.phone, c.email, c.country, c.state, c.city, c.postalCode, c.addressLine1 || c.address, c.addressLine2, c.notes, items].map(esc).join(",");
+      });
+      const csv = "\uFEFF" + [cols.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `joycraft-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير ملف الطلبات CSV بنجاح");
     });
 
     $("#settingsForm").addEventListener("submit", async (e) => {
