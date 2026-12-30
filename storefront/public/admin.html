@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم متجر JoyCraft</title>
+  <link rel="icon" type="image/jpeg" href="./brand/joycraft-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Login View -->
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <img src="./brand/joycraft-logo.jpg" alt="JoyCraft" class="login-logo" />
+      <h1 class="login-title">لوحة تحكم JoyCraft</h1>
+      <p class="login-desc">أدخل رمز الإدارة لإضافة المنتجات وتعديل الصور والأقسام وإدارة الطلبات مباشرة.</p>
+      <div id="loginError" class="login-error" hidden></div>
+      <form id="loginForm">
+        <label for="pinInput" class="sr-only">رمز الدخول</label>
+        <input id="pinInput" type="password" class="pin-input" placeholder="JC-2026" autocomplete="current-password" required />
+        <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%">دخول للوحة التحكم</button>
+      </form>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin:1rem 0 0">
+        <a href="./" style="text-decoration:underline">العودة لواجهة المتجر</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Admin App -->
+  <div id="adminApp" hidden>
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div class="admin-brand">
+          <img src="./brand/joycraft-logo.jpg" alt="JoyCraft" />
+          <div>
+            <div class="admin-brand-title">إدارة متجر JoyCraft</div>
+            <div class="admin-brand-sub">كل تعديل يظهر فوراً على المتجر الحي</div>
+          </div>
+        </div>
+        <div class="admin-top-actions">
+          <a href="./" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">معاينة المتجر</a>
+          <button type="button" id="logoutBtn" class="btn btn-inverse-outline btn-sm">تسجيل خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <section class="kpi-grid" aria-label="ملخص المتجر">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي المنتجات</div>
+          <div id="kpiProducts" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الأقسام النشطة</div>
+          <div id="kpiCategories" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الطلبات المسجلة</div>
+          <div id="kpiOrders" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">مشتركو النادي</div>
+          <div id="kpiSubscribers" class="kpi-value">0</div>
+        </div>
+      </section>
+
+      <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+        <button type="button" class="tab-btn" role="tab" data-tab="products" aria-selected="true">المنتجات والصور</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="categories" aria-selected="false">الأقسام</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="orders" aria-selected="false">الطلبات</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="subscribers" aria-selected="false">المشتركين</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="settings" aria-selected="false">إعدادات المتجر</button>
+      </div>
+
+      <!-- Products Panel -->
+      <section id="panel-products" class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title">إدارة المنتجات وتعديل الصور</h2>
+          <button type="button" id="addProductBtn" class="btn btn-primary btn-sm">إضافة منتج جديد</button>
+        </div>
+        <div id="adminProductsList" class="admin-prod-grid"></div>
+      </section>
+
+      <!-- Categories Panel -->
+      <section id="panel-categories" class="panel-card" hidden>
+        <div class="panel-header">
+          <h2 class="panel-title">إدارة أقسام المتجر</h2>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button type="button" id="addCategoryBtn" class="btn btn-secondary btn-sm">إضافة قسم</button>
+            <button type="button" id="saveCategoriesBtn" class="btn btn-accent btn-sm">حفظ الأقسام فوراً</button>
+          </div>
+        </div>
+        <div id="adminCategoriesList"></div>
+      </section>
+
+      <!-- Orders Panel -->
+      <section id="panel-orders" class="panel-card" hidden>
+        <div class="panel-header">
+          <h2 class="panel-title">الطلبات الواردة</h2>
+          <button type="button" id="refreshOrdersBtn" class="btn btn-secondary btn-sm">تحديث</button>
+        </div>
+        <div id="adminOrdersList"></div>
+      </section>
+
+      <!-- Subscribers Panel -->
+      <section id="panel-subscribers" class="panel-card" hidden>
+        <div class="panel-header">
+          <h2 class="panel-title">مشتركو نادي JoyClub</h2>
+        </div>
+        <div id="adminSubscribersList"></div>
+      </section>
+
+      <!-- Settings Panel -->
+      <section id="panel-settings" class="panel-card" hidden>
+        <div class="panel-header">
+          <h2 class="panel-title">إعدادات المتجر العامة</h2>
+        </div>
+        <form id="settingsForm" class="form-grid" style="max-width:680px">
+          <div class="field">
+            <label for="setStoreName">اسم المتجر</label>
+            <input id="setStoreName" type="text" required />
+          </div>
+          <div class="field">
+            <label for="setAnnounceAr">شريط الإعلان العلوي (بالعربية)</label>
+            <input id="setAnnounceAr" type="text" />
+          </div>
+          <div class="field">
+            <label for="setAnnounceEn">شريط الإعلان العلوي (بالإنجليزية)</label>
+            <input id="setAnnounceEn" type="text" />
+          </div>
+          <div class="form-grid form-two-col">
+            <div class="field">
+              <label for="setFreeShip">حد الشحن المجاني (بالدولار)</label>
+              <input id="setFreeShip" type="number" min="0" step="1" />
+            </div>
+            <div class="field">
+              <label for="setEmail">بريد الدعم الفني</label>
+              <input id="setEmail" type="email" />
+            </div>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-accent">حفظ الإعدادات وتطبيقها فوراً</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product Edit / Add Modal -->
+  <div id="adminBackdrop" class="admin-backdrop" hidden></div>
+  <div id="productEditModal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle" hidden>
+    <div class="panel-header">
+      <h2 id="prodModalTitle" class="panel-title">تعديل المنتج</h2>
+      <button type="button" id="closeProdModalBtn" class="btn btn-secondary btn-sm">إغلاق</button>
+    </div>
+
+    <form id="productEditForm" class="form-grid">
+      <input id="editProdId" type="hidden" />
+
+      <div class="upload-zone">
+        <img id="editImagePreview" src="./brand/joycraft-logo.jpg" alt="معاينة الصورة" class="upload-preview" />
+        <div style="flex:1;min-width:220px;display:grid;gap:0.5rem">
+          <div class="field">
+            <label for="editImageUrl">رابط الصورة الحالية أو ارفع صورة من جهازك</label>
+            <input id="editImageUrl" type="text" placeholder="./products/puzzle-toy.jpg" />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+            <label for="editImageFile" class="btn btn-primary btn-sm" style="cursor:pointer">رفع صورة من الجهاز</label>
+            <input id="editImageFile" type="file" accept="image/*" class="sr-only" />
+            <span id="uploadStatus" style="font-size:0.75rem;color:var(--text-muted)">يتم ضغط الصورة تلقائياً وحفظها في Cloudflare KV</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid form-two-col">
+        <div class="field">
+          <label for="editTitleAr">اسم المنتج (عربي)</label>
+          <input id="editTitleAr" type="text" required />
+        </div>
+        <div class="field">
+          <label for="editTitleEn">اسم المنتج (إنجليزي)</label>
+          <input id="editTitleEn" type="text" required />
+        </div>
+      </div>
+
+      <div class="form-grid form-two-col">
+        <div class="field">
+          <label for="editDescAr">الوصف (عربي)</label>
+          <textarea id="editDescAr"></textarea>
+        </div>
+        <div class="field">
+          <label for="editDescEn">الوصف (إنجليزي)</label>
+          <textarea id="editDescEn"></textarea>
+        </div>
+      </div>
+
+      <div class="form-grid form-two-col">
+        <div class="field">
+          <label for="editPrice">السعر الحالي (USD)</label>
+          <input id="editPrice" type="number" step="0.01" min="0" required />
+        </div>
+        <div class="field">
+          <label for="editCompareAt">السعر قبل الخصم (اختياري)</label>
+          <input id="editCompareAt" type="number" step="0.01" min="0" />
+        </div>
+      </div>
+
+      <div class="form-grid form-two-col">
+        <div class="field">
+          <label for="editTagAr">شارة المنتج (عربي، مثل: الأكثر مبيعاً)</label>
+          <input id="editTagAr" type="text" />
+        </div>
+        <div class="field">
+          <label for="editTagEn">شارة المنتج (إنجليزي، مثل: Best Seller)</label>
+          <input id="editTagEn" type="text" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>القسم</label>
+        <div id="editCategoryPills" class="pill-group"></div>
+      </div>
+
+      <div class="form-grid form-two-col">
+        <div class="field">
+          <label for="editSku">رمز المنتج SKU</label>
+          <input id="editSku" type="text" />
+        </div>
+        <div class="field">
+          <label for="editVariantTitle">اسم الخيار الأساسي (مثل: Standard)</label>
+          <input id="editVariantTitle" type="text" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;flex-wrap:wrap;padding-top:0.5rem">
+        <button type="button" id="cancelProdModalBtn" class="btn btn-secondary">إلغاء</button>
+        <button type="submit" id="saveProdBtn" class="btn btn-accent">حفظ ونشر على المتجر فوراً</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/admin.js"></script>
+</body>
+</html>
