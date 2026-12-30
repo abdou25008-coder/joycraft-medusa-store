@@ -1,7 +1,25 @@
 /**
  * JoyCraft Pet Store — Cloudflare Workers Edge API (Medusa v2 Schema Compatible)
- * Serves static storefront assets from Cloudflare Edge CDN + live KV-backed API endpoints.
+ * Serves static storefront + Admin Dashboard (/admin.html) + full KV-backed CRUD API.
  */
+
+const DEFAULT_CATEGORIES = [
+  { id: "all", labelEn: "All Pets", labelAr: "الكل", icon: "grid" },
+  { id: "dogs", labelEn: "Dogs", labelAr: "الكلاب", icon: "bone" },
+  { id: "cats", labelEn: "Cats", labelAr: "القطط", icon: "cat" },
+  { id: "birds", labelEn: "Birds", labelAr: "الطيور", icon: "feather" },
+  { id: "small-pets", labelEn: "Small Pets", labelAr: "حيوانات صغيرة", icon: "leaf" },
+  { id: "care-grooming", labelEn: "Care & Groom", labelAr: "العناية", icon: "spark" },
+];
+
+const DEFAULT_SETTINGS = {
+  storeName: "JoyCraft Pet Store",
+  announcementEn: "Free US Shipping on orders over $50 | JoyCraft Official Pet Store",
+  announcementAr: "شحن مجاني للطلبات فوق 50 دولار | متجر جوي كرافت الرسمي للحيوانات الأليفة",
+  freeShippingThreshold: 50,
+  supportEmail: "support@joycraft.shop",
+  locationText: "Austin, Texas",
+};
 
 const DEFAULT_PRODUCTS = [
   {
@@ -140,7 +158,7 @@ const DEFAULT_PRODUCTS = [
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, x-publishable-api-key, x-joycraft-pin",
 };
 
@@ -154,6 +172,32 @@ function jsonResponse(body, status = 200) {
   });
 }
 
+async function getStoredOrDefault(env, key, fallback) {
+  if (!env.JOYCRAFT_DB) return fallback;
+  const val = await env.JOYCRAFT_DB.get(key, "json");
+  if (val === null || val === undefined) return fallback;
+  if (Array.isArray(fallback) && (!Array.isArray(val) || val.length === 0)) return fallback;
+  return val;
+}
+
+function getExpectedPin(env) {
+  return env.ADMIN_PIN || "JC-2026";
+}
+
+function isAuthorized(request, env) {
+  const pin = request.headers.get("x-joycraft-pin") || "";
+  return pin === getExpectedPin(env);
+}
+
+function base64ToBytes(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return bytes;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -163,24 +207,51 @@ export default {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
 
+    // Health check
     if (path === "/health") {
       return jsonResponse({
         status: "ok",
         service: "joycraft-store-edge",
         schema: "medusa-v2-compatible",
+        admin_panel: "/admin.html",
         kv_bound: Boolean(env.JOYCRAFT_DB),
         timestamp: new Date().toISOString(),
       });
     }
 
-    if (path === "/store/products" && request.method === "GET") {
-      let products = DEFAULT_PRODUCTS;
-      if (env.JOYCRAFT_DB) {
-        const stored = await env.JOYCRAFT_DB.get("catalog:products", "json");
-        if (Array.isArray(stored) && stored.length > 0) {
-          products = stored;
-        }
+    // Serve uploaded product images stored in KV
+    if (path.startsWith("/media/") && request.method === "GET") {
+      const id = path.slice("/media/".length);
+      if (!env.JOYCRAFT_DB || !id) {
+        return new Response("Not found", { status: 404 });
       }
+      const record = await env.JOYCRAFT_DB.get(`img:${id}`, "json");
+      if (!record || !record.data) {
+        return new Response("Image not found", { status: 404 });
+      }
+      const bytes = base64ToBytes(record.data);
+      return new Response(bytes, {
+        status: 200,
+        headers: {
+          "Content-Type": record.mime || "image/jpeg",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      });
+    }
+
+    // Public Storefront Bootstrap (Products + Categories + Settings)
+    if (path === "/store/bootstrap" && request.method === "GET") {
+      const [products, categories, settings] = await Promise.all([
+        getStoredOrDefault(env, "catalog:products", DEFAULT_PRODUCTS),
+        getStoredOrDefault(env, "catalog:categories", DEFAULT_CATEGORIES),
+        getStoredOrDefault(env, "store:settings", DEFAULT_SETTINGS),
+      ]);
+      return jsonResponse({ products, categories, settings });
+    }
+
+    // Public Storefront Products (Medusa v2 compatible)
+    if (path === "/store/products" && request.method === "GET") {
+      const products = await getStoredOrDefault(env, "catalog:products", DEFAULT_PRODUCTS);
       return jsonResponse({
         products,
         count: products.length,
@@ -189,13 +260,19 @@ export default {
       });
     }
 
+    // Public Storefront Categories
+    if (path === "/store/categories" && request.method === "GET") {
+      const categories = await getStoredOrDefault(env, "catalog:categories", DEFAULT_CATEGORIES);
+      return jsonResponse({ categories, count: categories.length });
+    }
+
+    // Public Order Submission
     if (path === "/store/orders" && request.method === "POST") {
       try {
         const payload = await request.json();
         const items = Array.isArray(payload.items) ? payload.items : [];
-        if (!items.length) {
-          return jsonResponse({ error: "Cart is empty" }, 400);
-        }
+        if (!items.length) return jsonResponse({ error: "Cart is empty" }, 400);
+
         const total = items.reduce(
           (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1),
           0
@@ -207,6 +284,7 @@ export default {
           currency_code: "usd",
           total: Number(total.toFixed(2)),
           items,
+          customer: payload.customer || null,
           created_at: new Date().toISOString(),
         };
 
@@ -215,13 +293,13 @@ export default {
           existing.unshift(orderRecord);
           await env.JOYCRAFT_DB.put("orders:list", JSON.stringify(existing.slice(0, 500)));
         }
-
         return jsonResponse({ order: orderRecord }, 201);
       } catch {
         return jsonResponse({ error: "Invalid order payload" }, 400);
       }
     }
 
+    // Public Newsletter Signup
     if (path === "/store/newsletter" && request.method === "POST") {
       try {
         const payload = await request.json();
@@ -242,15 +320,149 @@ export default {
       }
     }
 
-    if (path === "/admin/orders" && request.method === "GET") {
-      const pin = request.headers.get("x-joycraft-pin");
-      if (pin !== (env.ADMIN_PIN || "JC-2026")) {
+    // ---------------- ADMIN API (Protected by PIN) ----------------
+    if (path === "/admin/login" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        if (String(body.pin || "") === getExpectedPin(env)) {
+          return jsonResponse({ ok: true });
+        }
+        return jsonResponse({ ok: false, error: "Invalid PIN" }, 401);
+      } catch {
+        return jsonResponse({ ok: false, error: "Invalid request" }, 400);
+      }
+    }
+
+    if (path.startsWith("/admin/")) {
+      if (!isAuthorized(request, env)) {
         return jsonResponse({ error: "Unauthorized" }, 401);
       }
-      const orders = env.JOYCRAFT_DB
-        ? (await env.JOYCRAFT_DB.get("orders:list", "json")) || []
-        : [];
-      return jsonResponse({ orders, count: orders.length });
+
+      if (path === "/admin/data" && request.method === "GET") {
+        const [products, categories, settings, orders, newsletter] = await Promise.all([
+          getStoredOrDefault(env, "catalog:products", DEFAULT_PRODUCTS),
+          getStoredOrDefault(env, "catalog:categories", DEFAULT_CATEGORIES),
+          getStoredOrDefault(env, "store:settings", DEFAULT_SETTINGS),
+          env.JOYCRAFT_DB ? env.JOYCRAFT_DB.get("orders:list", "json") : [],
+          env.JOYCRAFT_DB ? env.JOYCRAFT_DB.get("newsletter:list", "json") : [],
+        ]);
+        return jsonResponse({
+          products,
+          categories,
+          settings,
+          orders: Array.isArray(orders) ? orders : [],
+          newsletter: Array.isArray(newsletter) ? newsletter : [],
+        });
+      }
+
+      if (path === "/admin/products" && request.method === "POST") {
+        try {
+          const body = await request.json();
+          if (Array.isArray(body.products)) {
+            await env.JOYCRAFT_DB.put("catalog:products", JSON.stringify(body.products));
+            return jsonResponse({ ok: true, count: body.products.length });
+          }
+          const prod = body.product;
+          if (!prod || !prod.id || !prod.title) {
+            return jsonResponse({ error: "Product id and title are required" }, 400);
+          }
+          const products = await getStoredOrDefault(env, "catalog:products", DEFAULT_PRODUCTS);
+          const idx = products.findIndex((p) => p.id === prod.id);
+          if (idx >= 0) {
+            products[idx] = prod;
+          } else {
+            products.unshift(prod);
+          }
+          await env.JOYCRAFT_DB.put("catalog:products", JSON.stringify(products));
+          return jsonResponse({ ok: true, product: prod, count: products.length });
+        } catch {
+          return jsonResponse({ error: "Failed to save product" }, 400);
+        }
+      }
+
+      if (path.startsWith("/admin/products/") && request.method === "DELETE") {
+        const id = decodeURIComponent(path.slice("/admin/products/".length));
+        const products = await getStoredOrDefault(env, "catalog:products", DEFAULT_PRODUCTS);
+        const next = products.filter((p) => p.id !== id);
+        await env.JOYCRAFT_DB.put("catalog:products", JSON.stringify(next));
+        return jsonResponse({ ok: true, count: next.length });
+      }
+
+      if (path === "/admin/categories" && request.method === "POST") {
+        try {
+          const body = await request.json();
+          const categories = Array.isArray(body.categories) ? body.categories : [];
+          if (!categories.length) {
+            return jsonResponse({ error: "At least one category is required" }, 400);
+          }
+          await env.JOYCRAFT_DB.put("catalog:categories", JSON.stringify(categories));
+          return jsonResponse({ ok: true, categories });
+        } catch {
+          return jsonResponse({ error: "Failed to save categories" }, 400);
+        }
+      }
+
+      if (path === "/admin/settings" && request.method === "POST") {
+        try {
+          const body = await request.json();
+          const current = await getStoredOrDefault(env, "store:settings", DEFAULT_SETTINGS);
+          const merged = { ...current, ...(body.settings || body) };
+          await env.JOYCRAFT_DB.put("store:settings", JSON.stringify(merged));
+          return jsonResponse({ ok: true, settings: merged });
+        } catch {
+          return jsonResponse({ error: "Failed to save settings" }, 400);
+        }
+      }
+
+      if (path === "/admin/orders" && request.method === "GET") {
+        const orders = env.JOYCRAFT_DB
+          ? (await env.JOYCRAFT_DB.get("orders:list", "json")) || []
+          : [];
+        return jsonResponse({ orders, count: orders.length });
+      }
+
+      if (path.startsWith("/admin/orders/") && path.endsWith("/status") && request.method === "POST") {
+        try {
+          const id = path.slice("/admin/orders/".length, -"/status".length);
+          const body = await request.json();
+          const orders = (await env.JOYCRAFT_DB.get("orders:list", "json")) || [];
+          const found = orders.find((o) => o.id === id);
+          if (!found) return jsonResponse({ error: "Order not found" }, 404);
+          found.status = String(body.status || "pending");
+          await env.JOYCRAFT_DB.put("orders:list", JSON.stringify(orders));
+          return jsonResponse({ ok: true, order: found });
+        } catch {
+          return jsonResponse({ error: "Failed to update order status" }, 400);
+        }
+      }
+
+      if (path === "/admin/upload" && request.method === "POST") {
+        try {
+          const body = await request.json();
+          const dataUrl = String(body.dataUrl || "");
+          const match = dataUrl.match(/^data:(image\/(?:jpeg|jpg|png|webp|gif));base64,(.+)$/);
+          if (!match) {
+            return jsonResponse({ error: "Invalid image format. Use JPG, PNG, or WebP." }, 400);
+          }
+          const mime = match[1] === "image/jpg" ? "image/jpeg" : match[1];
+          const b64 = match[2];
+          if (b64.length > 2_800_000) {
+            return jsonResponse({ error: "Image too large (max ~2MB after compression)." }, 413);
+          }
+          const id = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+          await env.JOYCRAFT_DB.put(`img:${id}`, JSON.stringify({ mime, data: b64 }));
+          return jsonResponse({ ok: true, url: `/media/${id}` }, 201);
+        } catch {
+          return jsonResponse({ error: "Image upload failed" }, 400);
+        }
+      }
+
+      return jsonResponse({ error: "Admin endpoint not found" }, 404);
+    }
+
+    // Friendly alias: /admin redirects to /admin.html
+    if (path === "/admin" || path === "/admin/") {
+      return Response.redirect(`${url.origin}/admin.html`, 302);
     }
 
     // Fallback to Cloudflare Workers Static Assets CDN
