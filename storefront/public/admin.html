@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة تحكم متجر JoyCraft</title>
+  <title>لوحة تحكم متجر JoyCraft الشاملة</title>
   <link rel="icon" type="image/jpeg" href="./brand/joycraft-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,12 +13,11 @@
   <link rel="stylesheet" href="./styles/admin.css" />
 </head>
 <body class="admin-body">
-  <!-- Login View -->
   <section id="loginView" class="login-shell">
     <div class="login-card">
       <img src="./brand/joycraft-logo.jpg" alt="JoyCraft" class="login-logo" />
       <h1 class="login-title">لوحة تحكم JoyCraft</h1>
-      <p class="login-desc">أدخل رمز الإدارة لإضافة المنتجات وتعديل الصور والأقسام وإدارة الطلبات مباشرة.</p>
+      <p class="login-desc">إدارة المنتجات والمعرض والفيديوهات، ربط AliExpress والموردين، ووسائل استقبال الأموال.</p>
       <div id="loginError" class="login-error" hidden></div>
       <form id="loginForm">
         <label for="pinInput" class="sr-only">رمز الدخول</label>
@@ -31,14 +30,13 @@
     </div>
   </section>
 
-  <!-- Main Admin App -->
   <div id="adminApp" hidden>
     <header class="admin-topbar">
       <div class="container admin-topbar-inner">
         <div class="admin-brand">
           <img src="./brand/joycraft-logo.jpg" alt="JoyCraft" />
           <div>
-            <div class="admin-brand-title">إدارة متجر JoyCraft</div>
+            <div class="admin-brand-title">إدارة متجر JoyCraft الشاملة</div>
             <div class="admin-brand-sub">كل تعديل يظهر فوراً على المتجر الحي</div>
           </div>
         </div>
@@ -70,7 +68,9 @@
       </section>
 
       <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
-        <button type="button" class="tab-btn" role="tab" data-tab="products" aria-selected="true">المنتجات والصور</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="products" aria-selected="true">المنتجات والمعرض</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="suppliers" aria-selected="false">الموردين و AliExpress</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="payments" aria-selected="false">وسائل الدفع واستقبال الأموال</button>
         <button type="button" class="tab-btn" role="tab" data-tab="categories" aria-selected="false">الأقسام</button>
         <button type="button" class="tab-btn" role="tab" data-tab="orders" aria-selected="false">الطلبات</button>
         <button type="button" class="tab-btn" role="tab" data-tab="subscribers" aria-selected="false">المشتركين</button>
@@ -80,10 +80,206 @@
       <!-- Products Panel -->
       <section id="panel-products" class="panel-card">
         <div class="panel-header">
-          <h2 class="panel-title">إدارة المنتجات وتعديل الصور</h2>
+          <h2 class="panel-title">إدارة المنتجات، معرض الصور والفيديو والمواصفات</h2>
           <button type="button" id="addProductBtn" class="btn btn-primary btn-sm">إضافة منتج جديد</button>
         </div>
         <div id="adminProductsList" class="admin-prod-grid"></div>
+      </section>
+
+      <!-- Suppliers & AliExpress Sync Panel -->
+      <section id="panel-suppliers" class="panel-card" hidden>
+        <div class="panel-header">
+          <h2 class="panel-title">بوابة الموردين والاستيراد التلقائي (AliExpress / CJ / DSers)</h2>
+        </div>
+
+        <form id="supplierImportForm" class="upload-zone" style="margin-bottom:1.5rem;flex-direction:column;align-items:stretch">
+          <strong style="font-size:0.95rem">استيراد فوري برابط منتج (1-Click Import)</strong>
+          <p style="margin:0;font-size:0.8rem;color:var(--text-secondary)">الصق رابط أي منتج من AliExpress أو CJ Dropshipping أو Amazon وسيتم سحب البيانات وحساب سعر البيع تلقائياً.</p>
+          <div class="form-grid form-two-col">
+            <div class="field">
+              <label for="impUrl">رابط المنتج لدى المورد</label>
+              <input id="impUrl" type="url" placeholder="https://www.aliexpress.com/item/..." required />
+            </div>
+            <div class="field">
+              <label for="impCost">سعر التكلفة لدى المورد (USD)</label>
+              <input id="impCost" type="number" step="0.01" min="1" value="12.00" required />
+            </div>
+          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap">
+            <button type="submit" id="impBtn" class="btn btn-accent btn-sm">استيراد المنتج إلى متجري الآن</button>
+            <span id="impStatus" style="font-size:0.78rem;color:var(--text-muted)"></span>
+          </div>
+        </form>
+
+        <form id="suppliersConfigForm" class="form-grid" style="max-width:780px">
+          <div class="form-grid form-two-col">
+            <div class="field">
+              <label for="supMarkup">معامل مضاعفة السعر التلقائي (مثال: 2.5 يعني بيع التكلفة x 2.5)</label>
+              <input id="supMarkup" type="number" step="0.1" min="1" />
+            </div>
+            <div class="field">
+              <label for="supWebhookSecret">رمز الحماية السري للويب هوك (x-sync-secret)</label>
+              <input id="supWebhookSecret" type="text" />
+            </div>
+          </div>
+
+          <div class="order-card">
+            <strong>AliExpress Dropshipping Official API</strong>
+            <div class="form-grid form-two-col">
+              <div class="field">
+                <label for="aliAppKey">App Key</label>
+                <input id="aliAppKey" type="text" placeholder="App Key من AliExpress Open Platform" />
+              </div>
+              <div class="field">
+                <label for="aliAppSecret">App Secret</label>
+                <input id="aliAppSecret" type="password" placeholder="App Secret" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="aliAccessToken">Access Token</label>
+              <input id="aliAccessToken" type="password" placeholder="Access Token" />
+            </div>
+          </div>
+
+          <div class="order-card">
+            <strong>CJ Dropshipping API</strong>
+            <div class="form-grid form-two-col">
+              <div class="field">
+                <label for="cjEmail">البريد الإلكتروني في CJ</label>
+                <input id="cjEmail" type="email" placeholder="you@example.com" />
+              </div>
+              <div class="field">
+                <label for="cjApiKey">CJ API Key</label>
+                <input id="cjApiKey" type="password" placeholder="API Key" />
+              </div>
+            </div>
+          </div>
+
+          <div class="order-card">
+            <strong>رابط المزامنة التلقائية (Webhook) لـ DSers / AutoDS / Zendrop / Make / n8n</strong>
+            <code style="font-size:0.78rem;padding:0.5rem;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:0.5rem;direction:ltr;display:block;overflow-x:auto">POST https://joycraft-store.abdou25008.workers.dev/webhooks/supplier-sync</code>
+            <span style="font-size:0.75rem;color:var(--text-muted)">أرسل Header: <code>x-sync-secret</code> بالرمز أعلاه لمزامنة أي عدد من المنتجات تلقائياً.</span>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">حفظ إعدادات الموردين</button>
+          </div>
+        </form>
+
+        <div style="margin-top:1.5rem">
+          <h3 class="panel-title" style="font-size:1rem;margin-bottom:0.75rem">سجل المزامنة والاستيراد</h3>
+          <div id="supplierLogsList"></div>
+        </div>
+      </section>
+
+      <!-- Payments & Payouts Panel -->
+      <section id="panel-payments" class="panel-card" hidden>
+        <div class="panel-header">
+          <h2 class="panel-title">وسائل الدفع واستقبال الأموال</h2>
+        </div>
+        <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:0">فعّل أي وسيلة تريدها وأدخل بياناتك؛ ستظهر فوراً للعملاء داخل صفحة إتمام الطلب في المتجر.</p>
+
+        <form id="paymentsForm" class="form-grid" style="max-width:780px">
+          <!-- COD -->
+          <div class="order-card">
+            <div class="order-head">
+              <strong>الدفع عند الاستلام (Cash on Delivery)</strong>
+              <button type="button" id="togglePayCod" class="choice-pill" aria-pressed="true">مفعّل</button>
+            </div>
+            <div class="field">
+              <label for="codInstAr">تعليمات للعميل (عربي)</label>
+              <input id="codInstAr" type="text" />
+            </div>
+          </div>
+
+          <!-- Stripe -->
+          <div class="order-card">
+            <div class="order-head">
+              <strong>Stripe (بطاقات ائتمان / Apple Pay / Google Pay)</strong>
+              <button type="button" id="togglePayStripe" class="choice-pill" aria-pressed="false">معطّل</button>
+            </div>
+            <div class="form-grid form-two-col">
+              <div class="field">
+                <label for="stripePub">Publishable Key (pk_...)</label>
+                <input id="stripePub" type="text" placeholder="pk_live_..." />
+              </div>
+              <div class="field">
+                <label for="stripeSec">Secret Key (sk_...) — محفوظ بأمان على السيرفر فقط</label>
+                <input id="stripeSec" type="password" placeholder="sk_live_..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- PayPal -->
+          <div class="order-card">
+            <div class="order-head">
+              <strong>PayPal (حساب باي بال أو رابط PayPal.me)</strong>
+              <button type="button" id="togglePayPaypal" class="choice-pill" aria-pressed="false">معطّل</button>
+            </div>
+            <div class="form-grid form-two-col">
+              <div class="field">
+                <label for="paypalEmail">بريد PayPal</label>
+                <input id="paypalEmail" type="email" placeholder="billing@joycraft.shop" />
+              </div>
+              <div class="field">
+                <label for="paypalMe">رابط PayPal.me (اختياري)</label>
+                <input id="paypalMe" type="url" placeholder="https://paypal.me/yourname" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Bank Transfer -->
+          <div class="order-card">
+            <div class="order-head">
+              <strong>تحويل بنكي مباشر (Bank Transfer / IBAN)</strong>
+              <button type="button" id="togglePayBank" class="choice-pill" aria-pressed="false">معطّل</button>
+            </div>
+            <div class="form-grid form-two-col">
+              <div class="field">
+                <label for="bankName">اسم البنك</label>
+                <input id="bankName" type="text" />
+              </div>
+              <div class="field">
+                <label for="bankHolder">اسم صاحب الحساب</label>
+                <input id="bankHolder" type="text" />
+              </div>
+              <div class="field">
+                <label for="bankIban">رقم IBAN</label>
+                <input id="bankIban" type="text" />
+              </div>
+              <div class="field">
+                <label for="bankSwift">SWIFT / BIC</label>
+                <input id="bankSwift" type="text" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Wallets -->
+          <div class="order-card">
+            <div class="order-head">
+              <strong>محفظة إلكترونية محلية (InstaPay / Vodafone Cash / STC Pay)</strong>
+              <button type="button" id="togglePayWallet" class="choice-pill" aria-pressed="false">معطّل</button>
+            </div>
+            <div class="form-grid form-two-col">
+              <div class="field">
+                <label for="walletProvider">اسم الخدمة</label>
+                <input id="walletProvider" type="text" placeholder="InstaPay / Vodafone Cash" />
+              </div>
+              <div class="field">
+                <label for="walletNumber">الرقم أو عنوان الدفع</label>
+                <input id="walletNumber" type="text" placeholder="010... أو name@instapay" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="walletInstAr">تعليمات التحويل للعميل</label>
+              <input id="walletInstAr" type="text" />
+            </div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-accent">حفظ وسائل الدفع وتفعيلها فوراً</button>
+          </div>
+        </form>
       </section>
 
       <!-- Categories Panel -->
@@ -151,30 +347,35 @@
     </main>
   </div>
 
-  <!-- Product Edit / Add Modal -->
+  <!-- Rich Product Edit / Add Modal -->
   <div id="adminBackdrop" class="admin-backdrop" hidden></div>
   <div id="productEditModal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle" hidden>
     <div class="panel-header">
-      <h2 id="prodModalTitle" class="panel-title">تعديل المنتج</h2>
+      <h2 id="prodModalTitle" class="panel-title">تعديل المنتج والمعرض والفيديو</h2>
       <button type="button" id="closeProdModalBtn" class="btn btn-secondary btn-sm">إغلاق</button>
     </div>
 
     <form id="productEditForm" class="form-grid">
       <input id="editProdId" type="hidden" />
 
-      <div class="upload-zone">
-        <img id="editImagePreview" src="./brand/joycraft-logo.jpg" alt="معاينة الصورة" class="upload-preview" />
-        <div style="flex:1;min-width:220px;display:grid;gap:0.5rem">
-          <div class="field">
-            <label for="editImageUrl">رابط الصورة الحالية أو ارفع صورة من جهازك</label>
-            <input id="editImageUrl" type="text" placeholder="./products/puzzle-toy.jpg" />
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
-            <label for="editImageFile" class="btn btn-primary btn-sm" style="cursor:pointer">رفع صورة من الجهاز</label>
-            <input id="editImageFile" type="file" accept="image/*" class="sr-only" />
-            <span id="uploadStatus" style="font-size:0.75rem;color:var(--text-muted)">يتم ضغط الصورة تلقائياً وحفظها في Cloudflare KV</span>
+      <div class="upload-zone" style="flex-direction:column;align-items:stretch">
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
+          <img id="editImagePreview" src="./brand/joycraft-logo.jpg" alt="معاينة الصورة الرئيسية" class="upload-preview" />
+          <div style="flex:1;min-width:220px;display:grid;gap:0.4rem">
+            <label for="editImageUrl" style="font-size:0.75rem;font-weight:800">روابط صور المعرض (صورة واحدة في كل سطر)</label>
+            <textarea id="editGalleryUrls" rows="3" placeholder="./products/puzzle-toy.jpg"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+              <label for="editImageFile" class="btn btn-primary btn-sm" style="cursor:pointer">رفع صورة جديدة وإضافتها للمعرض</label>
+              <input id="editImageFile" type="file" accept="image/*" multiple class="sr-only" />
+              <span id="uploadStatus" style="font-size:0.75rem;color:var(--text-muted)">يمكنك رفع عدة صور دفعة واحدة</span>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div class="field">
+        <label for="editVideoUrl">رابط فيديو المنتج (YouTube / Shorts / أو رابط MP4 مباشر — اختياري)</label>
+        <input id="editVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=... أو https://.../video.mp4" />
       </div>
 
       <div class="form-grid form-two-col">
@@ -190,13 +391,29 @@
 
       <div class="form-grid form-two-col">
         <div class="field">
-          <label for="editDescAr">الوصف (عربي)</label>
+          <label for="editDescAr">الوصف التفصيلي (عربي)</label>
           <textarea id="editDescAr"></textarea>
         </div>
         <div class="field">
-          <label for="editDescEn">الوصف (إنجليزي)</label>
+          <label for="editDescEn">الوصف التفصيلي (إنجليزي)</label>
           <textarea id="editDescEn"></textarea>
         </div>
+      </div>
+
+      <div class="form-grid form-two-col">
+        <div class="field">
+          <label for="editHighlightsAr">المميزات الرئيسية بالعربية (ميزة في كل سطر)</label>
+          <textarea id="editHighlightsAr" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="editHighlightsEn">Key Highlights EN (one per line)</label>
+          <textarea id="editHighlightsEn" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="editSpecs">المواصفات الفنية (اسم الخاصية: القيمة — سطر لكل خاصية)</label>
+        <textarea id="editSpecs" rows="3" placeholder="Material: Food-Safe ABS&#10;Weight: 500g"></textarea>
       </div>
 
       <div class="form-grid form-two-col">
@@ -212,12 +429,23 @@
 
       <div class="form-grid form-two-col">
         <div class="field">
-          <label for="editTagAr">شارة المنتج (عربي، مثل: الأكثر مبيعاً)</label>
+          <label for="editTagAr">شارة المنتج (عربي)</label>
           <input id="editTagAr" type="text" />
         </div>
         <div class="field">
-          <label for="editTagEn">شارة المنتج (إنجليزي، مثل: Best Seller)</label>
+          <label for="editTagEn">شارة المنتج (إنجليزي)</label>
           <input id="editTagEn" type="text" />
+        </div>
+      </div>
+
+      <div class="form-grid form-two-col">
+        <div class="field">
+          <label for="editStock">الكمية في المخزون</label>
+          <input id="editStock" type="number" min="0" value="50" />
+        </div>
+        <div class="field">
+          <label for="editSupplierUrl">رابط المنتج لدى المورد (AliExpress / CJ — اختياري)</label>
+          <input id="editSupplierUrl" type="url" placeholder="https://..." />
         </div>
       </div>
 
