@@ -1080,6 +1080,8 @@ a {
   background-color: var(--surface-subtle);
   display: grid;
   gap: var(--space-3);
+  max-height: 70dvh;
+  overflow-y: auto;
 }
 
 .subtotal-row {
