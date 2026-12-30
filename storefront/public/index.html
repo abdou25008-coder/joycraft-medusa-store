@@ -303,10 +303,34 @@
         <span id="cartSubtotal">$0.00</span>
       </div>
       <div id="checkoutFormWrap" class="checkout-panel" hidden>
-        <input id="coName" type="text" placeholder="Full Name" />
-        <input id="coEmail" type="email" placeholder="Email Address" />
-        <input id="coPhone" type="tel" placeholder="Phone / WhatsApp" />
-        <input id="coAddress" type="text" placeholder="Shipping Address & City" />
+        <div style="font-size:0.78rem;font-weight:800;color:var(--jc-navy-900)" data-i18n="shippingInfoTitle">Shipping &amp; Courier Details (All * required)</div>
+        <div id="checkoutErrorBox" style="display:none;padding:0.5rem 0.7rem;border-radius:0.5rem;background:var(--jc-danger-100);color:var(--jc-danger-600);font-size:0.75rem;font-weight:700"></div>
+        <input id="coName" type="text" autocomplete="name" required placeholder="Full Name (First &amp; Last) *" />
+        <input id="coEmail" type="email" autocomplete="email" required placeholder="Email Address *" />
+        <input id="coPhone" type="tel" autocomplete="tel" required placeholder="Phone / WhatsApp (+1 / +20 / +966...) *" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem">
+          <input id="coCountry" type="text" list="jcCountries" autocomplete="country-name" required placeholder="Country *" />
+          <input id="coState" type="text" autocomplete="address-level1" required placeholder="State / Province *" />
+        </div>
+        <datalist id="jcCountries">
+          <option value="United States"></option>
+          <option value="Canada"></option>
+          <option value="United Kingdom"></option>
+          <option value="Egypt"></option>
+          <option value="Saudi Arabia"></option>
+          <option value="United Arab Emirates"></option>
+          <option value="Kuwait"></option>
+          <option value="Qatar"></option>
+          <option value="Germany"></option>
+          <option value="France"></option>
+        </datalist>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem">
+          <input id="coCity" type="text" autocomplete="address-level2" required placeholder="City *" />
+          <input id="coPostal" type="text" autocomplete="postal-code" required placeholder="ZIP / Postal Code *" />
+        </div>
+        <input id="coAddress1" type="text" autocomplete="address-line1" required placeholder="Street Address &amp; Building No. *" />
+        <input id="coAddress2" type="text" autocomplete="address-line2" placeholder="Apt / Suite / Floor / Landmark (optional)" />
+        <input id="coNotes" type="text" placeholder="Courier Delivery Notes (optional)" />
         <div style="font-size:0.75rem;font-weight:800;color:var(--text-secondary)" data-i18n="paymentMethod">Payment Method</div>
         <div id="paymentMethodsList" class="pay-method-list"></div>
         <div id="paymentInstructionsBox" class="pay-instruction-box" hidden></div>
