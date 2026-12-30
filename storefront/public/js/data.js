@@ -8,11 +8,15 @@
  * mirrored JoyCraft seed catalog so the storefront stays 100% functional.
  */
 
+const _jcDefaultApi =
+  window.location.hostname.endsWith(".pages.dev")
+    ? "https://joycraft-store.abdou25008.workers.dev"
+    : window.location.protocol === "http:" || window.location.protocol === "https:"
+    ? window.location.origin
+    : "";
+
 window.JOYCRAFT_CONFIG = window.JOYCRAFT_CONFIG || {
-  MEDUSA_BACKEND_URL:
-    window.location.protocol === "http:" || window.location.protocol === "https:"
-      ? window.location.origin
-      : "",
+  MEDUSA_BACKEND_URL: _jcDefaultApi,
   MEDUSA_PUBLISHABLE_KEY: "",
   FREE_SHIPPING_THRESHOLD: 50,
   CURRENCY: "USD",
