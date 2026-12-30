@@ -579,12 +579,47 @@ export default {
       }
     }
 
-    // Public Orders Submission (Full Customer + Payment Method)
+    // Public Orders Submission (Strict Carrier-Grade Shipping Validation)
     if (path === "/store/orders" && request.method === "POST") {
       try {
         const payload = await request.json();
         const items = Array.isArray(payload.items) ? payload.items : [];
         if (!items.length) return jsonResponse({ error: "Cart is empty" }, 400);
+
+        const c = payload.customer || {};
+        const customer = {
+          name: String(c.name || "").trim(),
+          email: String(c.email || "").trim(),
+          phone: String(c.phone || "").trim(),
+          country: String(c.country || "").trim(),
+          state: String(c.state || "").trim(),
+          city: String(c.city || "").trim(),
+          postalCode: String(c.postalCode || "").trim(),
+          addressLine1: String(c.addressLine1 || c.address || "").trim(),
+          addressLine2: String(c.addressLine2 || "").trim(),
+          notes: String(c.notes || "").trim(),
+        };
+
+        const missing = [];
+        if (customer.name.length < 3) missing.push("name");
+        if (!customer.email.includes("@")) missing.push("email");
+        if (customer.phone.replace(/\D/g, "").length < 7) missing.push("phone");
+        if (!customer.country) missing.push("country");
+        if (!customer.state) missing.push("state");
+        if (!customer.city) missing.push("city");
+        if (!customer.postalCode) missing.push("postalCode");
+        if (customer.addressLine1.length < 4) missing.push("addressLine1");
+
+        if (missing.length) {
+          return jsonResponse(
+            {
+              error: `Incomplete shipping details: ${missing.join(", ")}`,
+              missing,
+            },
+            400
+          );
+        }
+
         const total = items.reduce(
           (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1),
           0
@@ -596,7 +631,7 @@ export default {
           currency_code: "usd",
           total: Number(total.toFixed(2)),
           payment_method: String(payload.payment_method || "cod"),
-          customer: payload.customer || {},
+          customer,
           items,
           created_at: new Date().toISOString(),
         };
