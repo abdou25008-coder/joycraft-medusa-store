@@ -297,8 +297,11 @@
       <!-- Orders Panel -->
       <section id="panel-orders" class="panel-card" hidden>
         <div class="panel-header">
-          <h2 class="panel-title">الطلبات الواردة</h2>
-          <button type="button" id="refreshOrdersBtn" class="btn btn-secondary btn-sm">تحديث</button>
+          <h2 class="panel-title">الطلبات الواردة وبيانات الشحن</h2>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button type="button" id="exportOrdersCsvBtn" class="btn btn-accent btn-sm">تصدير CSV لشركات الشحن</button>
+            <button type="button" id="refreshOrdersBtn" class="btn btn-secondary btn-sm">تحديث</button>
+          </div>
         </div>
         <div id="adminOrdersList"></div>
       </section>
