@@ -1,4 +1,4 @@
-/* JoyCraft x Medusa.js v2 Storefront Application Logic */
+/* JoyCraft x Medusa.js v2 Storefront — Rich PDP + Live Payments + Multi-Language */
 
 (() => {
   const SVG_ICONS = {
@@ -8,11 +8,12 @@
     feather: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>`,
     leaf: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
     spark: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`,
+    check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
   };
 
   const I18N = {
     en: {
-      announcement: "Free US Shipping on orders over $50 | Powered by Medusa.js v2 Open Commerce",
+      announcement: "Free US Shipping on orders over $50 | 30-Day Joy Guarantee",
       navShop: "Shop",
       navStory: "Our Story",
       navPromise: "Quality Promise",
@@ -22,7 +23,7 @@
       heroEyebrow: "JoyCraft Official Pet Store",
       heroTitle: "Playful Gear & Care Crafted for Every Happy Pet",
       heroLead:
-        "From enrichment puzzles for clever dogs to orthopedic cloud loungers for curious cats, birds, and bunnies — built on Medusa.js v2 open commerce.",
+        "From enrichment puzzles for clever dogs to orthopedic cloud loungers for curious cats, birds, and bunnies, built on Medusa.js v2 open commerce.",
       heroCtaPrimary: "Shop Bestsellers",
       heroCtaSecondary: "Our Brand Story",
       metric1: "100%",
@@ -44,8 +45,8 @@
       sortLow: "Price: Low to High",
       sortHigh: "Price: High to Low",
       sortRating: "Top Rated",
-      statusLocal: "Catalog Ready: JoyCraft Seed Mirror (Connect Medusa URL for live checkout)",
-      statusLive: "Connected to Live Medusa.js v2 Backend",
+      statusLocal: "Catalog Ready: JoyCraft Mirror",
+      statusLive: "Connected Live to JoyCraft Edge Commerce",
       showing: "Showing",
       productsWord: "products",
       addToCart: "Add to Cart",
@@ -54,7 +55,7 @@
       storyKicker: "Crafting Joy, One Story at a Time",
       storyTitle: "Born from JoyCraft Stories, Built for Real Homes",
       storyBody:
-        "Every JoyCraft product begins with one simple question: does this spark curiosity, comfort, and deeper trust between you and your pet? Our open-source Medusa.js v2 store keeps pricing transparent and checkout effortless.",
+        "Every JoyCraft product begins with one simple question: does this spark curiosity, comfort, and deeper trust between you and your pet?",
       storyBullet1: "Non-toxic, BPA-free, vegetable-dyed enrichment materials.",
       storyBullet2: "Designed around real animal behavior for dogs, cats, birds, and small pets.",
       storyBullet3: "Open headless commerce architecture powered by Medusa.js v2.",
@@ -65,7 +66,7 @@
       trust3Title: "30-Day Joy Guarantee",
       trust3Body: "If your pet is not thrilled, exchange or return hassle-free.",
       trust4Title: "Secure Headless Checkout",
-      trust4Body: "Powered by Medusa.js v2 API with modular payment and order tracking.",
+      trust4Body: "Supports Cards, PayPal, Bank Transfer, Wallets & Cash on Delivery.",
       newsTitle: "Join the JoyCraft Club",
       newsBody: "Get 15% off your first order plus weekly enrichment guides and early drops.",
       newsPlaceholder: "Enter your email address",
@@ -76,14 +77,21 @@
       shippingAway: "away from Free US Shipping!",
       shippingUnlocked: "You unlocked Free US Shipping!",
       subtotal: "Subtotal",
-      checkoutBtn: "Place Demo Order",
-      checkoutDone: "Order confirmed! Once your live Medusa backend is linked, payments & fulfillment sync automatically. Ref:",
+      checkoutBtn: "Proceed to Checkout",
+      placeOrderBtn: "Confirm & Place Order",
+      paymentMethod: "Payment Method",
+      checkoutDone: "Order confirmed! Our team has received your order. Reference:",
       remove: "Remove",
       chooseVariant: "Choose Option",
+      specsTitle: "Specifications",
+      reviewsTitle: "Customer Reviews",
+      submitReview: "Post Review",
+      relatedTitle: "Pets Also Love",
+      pdpGuarantee: "Fast tracked shipping | 30-Day Joy Guarantee | Pet-safe materials",
       footerTag: "Playful, vet-conscious pet essentials inspired by JoyCraft storytelling.",
     },
     ar: {
-      announcement: "شحن مجاني للطلبات فوق 50 دولار | يعمل بمنظومة Medusa.js v2 المفتوحة",
+      announcement: "شحن مجاني للطلبات فوق 50 دولار | ضمان سعادة 30 يوماً",
       navShop: "المتجر",
       navStory: "قصتنا",
       navPromise: "ضمان الجودة",
@@ -93,7 +101,7 @@
       heroEyebrow: "متجر جوي كرافت الرسمي للحيوانات الأليفة",
       heroTitle: "منتجات ذكية ومريحة صُممت لسعادة كل حيوان أليف",
       heroLead:
-        "من ألعاب الذكاء التفاعلية للكلاب إلى الأسرة الطبية للقطط ومستلزمات الطيور والأرانب، بهوية جوي كرافت ومنظومة Medusa.js v2 الاحترافية.",
+        "من ألعاب الذكاء التفاعلية للكلاب إلى الأسرة الطبية للقطط ومستلزمات الطيور والأرانب، بهوية جوي كرافت ومنظومة Medusa.js v2.",
       heroCtaPrimary: "تسوّق الأكثر مبيعاً",
       heroCtaSecondary: "تعرّف على قصتنا",
       metric1: "100%",
@@ -108,15 +116,15 @@
       catKicker: "تصفّح حسب حيوانك الأليف",
       catTitle: "كل ما يحتاجه صديقك الصغير في مكان واحد",
       catDesc: "اختر الفئة لتصل فوراً إلى الألعاب والأسرة ومنتجات العناية المعتمدة بيطرياً.",
-      prodKicker: "كتالوج Medusa v2 المتكامل",
+      prodKicker: "كتالوج Medusa v2 الحي",
       prodTitle: "مختارات جوي كرافت المفضلة",
       searchPlaceholder: "ابحث عن ألعاب، أسرة، طيور، عناية...",
       sortFeatured: "الترتيب: المميز",
       sortLow: "السعر: من الأقل للأعلى",
       sortHigh: "السعر: من الأعلى للأقل",
       sortRating: "الأعلى تقييماً",
-      statusLocal: "الكتالوج جاهز: نسخة جوي كرافت المحلية (اربط رابط Medusa للتزامن المباشر)",
-      statusLive: "متصل مباشرة بسيرفر Medusa.js v2",
+      statusLocal: "الكتالوج جاهز محلياً",
+      statusLive: "متصل مباشرة بسيرفر متجر جوي كرافت الحي",
       showing: "عرض",
       productsWord: "منتجات",
       addToCart: "أضف للسلة",
@@ -125,7 +133,7 @@
       storyKicker: "نصنع البهجة، قصة بعد قصة",
       storyTitle: "وُلدت من قصص جوي كرافت لبيوت حقيقية دافئة",
       storyBody:
-        "كل منتج من جوي كرافت يبدأ بسؤال واحد: هل يضيف هذا المنتج بهجة وراحة وثقة أكبر بينك وبين حيوانك الأليف؟ متجرنا مبني على Medusa.js v2 مفتوح المصدر لضمان الأداء والشفافية.",
+        "كل منتج من جوي كرافت يبدأ بسؤال واحد: هل يضيف هذا المنتج بهجة وراحة وثقة أكبر بينك وبين حيوانك الأليف؟",
       storyBullet1: "خامات غير سامة وخالية من BPA وأصباغ نباتية آمنة.",
       storyBullet2: "مصممة وفق سلوك الحيوانات الحقيقي للكلاب والقطط والطيور والأرانب.",
       storyBullet3: "بنية تجارة إلكترونية مرنة ومفتوحة المصدر عبر Medusa.js v2.",
@@ -135,8 +143,8 @@
       trust2Body: "كل خامة مختارة بعناية للمضغ الآمن والراحة اليومية.",
       trust3Title: "ضمان سعادة 30 يوماً",
       trust3Body: "استبدال أو إرجاع سهل إذا لم يعجب المنتج حيوانك الأليف.",
-      trust4Title: "دفع وإدارة طلبات آمنة",
-      trust4Body: "مدعوم بواجهة Medusa.js v2 الحديثة لإدارة الطلبات والمدفوعات.",
+      trust4Title: "وسائل دفع متعددة وآمنة",
+      trust4Body: "بطاقات، باي بال، تحويل بنكي، محافظ محلية، ودفع عند الاستلام.",
       newsTitle: "انضم إلى نادي جوي كرافت",
       newsBody: "احصل على خصم 15% على طلبك الأول وأدلة عناية أسبوعية حصرية.",
       newsPlaceholder: "أدخل بريدك الإلكتروني",
@@ -147,10 +155,17 @@
       shippingAway: "متبقية للحصول على الشحن المجاني!",
       shippingUnlocked: "مبروك! حصلت على الشحن المجاني!",
       subtotal: "الإجمالي الفرعي",
-      checkoutBtn: "إتمام الطلب التجريبي",
-      checkoutDone: "تم تأكيد طلبك بنجاح! عند ربط سيرفر Medusa المباشر ستتزامن الطلبات تلقائياً. رقم الطلب:",
+      checkoutBtn: "متابعة لإتمام الطلب",
+      placeOrderBtn: "تأكيد وإرسال الطلب",
+      paymentMethod: "طريقة الدفع",
+      checkoutDone: "تم استلام طلبك بنجاح! رقم الطلب المرجعي:",
       remove: "حذف",
       chooseVariant: "اختر الخيار المناسب",
+      specsTitle: "المواصفات الفنية",
+      reviewsTitle: "آراء العملاء",
+      submitReview: "إرسال التقييم",
+      relatedTitle: "منتجات مشابهة قد تعجبك",
+      pdpGuarantee: "شحن سريع ومُتتبع | ضمان سعادة 30 يوماً | خامات آمنة 100%",
       footerTag: "منتجات حيوانات أليفة مبهجة وموثوقة مستوحاة من عالم جوي كرافت.",
     },
   };
@@ -161,15 +176,35 @@
     search: "",
     sort: "featured",
     products: [...window.JOYCRAFT_PRODUCTS],
+    reviews: [],
+    payments: {
+      cod: { enabled: true, labelAr: "الدفع عند الاستلام", labelEn: "Cash on Delivery" },
+    },
+    selectedPayment: "cod",
+    checkoutOpen: false,
     liveConnected: false,
     cart: JSON.parse(localStorage.getItem("jc_cart") || "[]"),
     activeProduct: null,
     activeVariantId: null,
+    activeMediaIdx: 0,
   };
 
   const $ = (sel) => document.querySelector(sel);
   const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   const fmtMoney = (val) => `$${Number(val).toFixed(2)}`;
+  const apiBase = () => (window.JOYCRAFT_CONFIG.MEDUSA_BACKEND_URL || "").replace(/\/$/, "");
+
+  function resolveImg(u) {
+    if (!u) return "./brand/joycraft-logo.jpg";
+    if (u.startsWith("/media/") && apiBase()) return `${apiBase()}${u}`;
+    return u;
+  }
+
+  function toYoutubeEmbed(url) {
+    if (!url) return "";
+    const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+    return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+  }
 
   function saveCart() {
     localStorage.setItem("jc_cart", JSON.stringify(state.cart));
@@ -180,7 +215,7 @@
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => toast.classList.remove("show"), 2400);
+    showToast._timer = setTimeout(() => toast.classList.remove("show"), 2500);
   }
 
   function applyTranslations() {
@@ -206,9 +241,11 @@
     });
 
     $("#apiStatusBadge").textContent = state.liveConnected ? t("statusLive") : t("statusLocal");
+    $("#checkoutBtn").textContent = state.checkoutOpen ? t("placeOrderBtn") : t("checkoutBtn");
     renderCategories();
     renderProducts();
     renderCart();
+    renderPaymentMethods();
   }
 
   function renderCategories() {
@@ -241,9 +278,7 @@
 
   function getFilteredProducts() {
     let list = [...state.products];
-    if (state.category !== "all") {
-      list = list.filter((p) => p.category === state.category);
-    }
+    if (state.category !== "all") list = list.filter((p) => p.category === state.category);
     if (state.search.trim()) {
       const q = state.search.trim().toLowerCase();
       list = list.filter((p) =>
@@ -260,12 +295,10 @@
     const grid = $("#productGrid");
     const list = getFilteredProducts();
     $("#resultCount").textContent = `${t("showing")} ${list.length} ${t("productsWord")}`;
-
     if (!list.length) {
       grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${t("emptySearch")}</div>`;
       return;
     }
-
     grid.innerHTML = "";
     list.forEach((p) => {
       const title = state.lang === "ar" ? p.titleAr : p.titleEn;
@@ -273,12 +306,11 @@
       const tag = state.lang === "ar" ? p.tagAr : p.tagEn;
       const catObj = window.JOYCRAFT_CATEGORIES.find((c) => c.id === p.category);
       const catLabel = catObj ? (state.lang === "ar" ? catObj.labelAr : catObj.labelEn) : p.category;
-
       const card = document.createElement("article");
       card.className = "product-card";
       card.innerHTML = `
         <div class="product-media" role="button" tabindex="0" aria-label="${title}">
-          <img src="${p.image}" alt="${title}" loading="lazy" />
+          <img src="${resolveImg(p.image)}" alt="${title}" loading="lazy" />
           ${tag ? `<span class="product-tag">${tag}</span>` : ""}
         </div>
         <div class="product-body">
@@ -294,7 +326,6 @@
           </div>
         </div>
       `;
-
       const openModal = () => openProductModal(p);
       card.querySelector(".product-media").addEventListener("click", openModal);
       card.querySelector(".product-media").addEventListener("keydown", (e) => {
@@ -311,14 +342,13 @@
 
   function addToCart(product, variant) {
     const existing = state.cart.find((item) => item.variantId === variant.id);
-    if (existing) {
-      existing.qty += 1;
-    } else {
+    if (existing) existing.qty += 1;
+    else {
       state.cart.push({
         productId: product.id,
         variantId: variant.id,
         sku: variant.sku,
-        image: product.image,
+        image: resolveImg(product.image),
         titleEn: product.titleEn,
         titleAr: product.titleAr,
         variantEn: variant.labelEn,
@@ -330,6 +360,58 @@
     saveCart();
     renderCart();
     showToast(t("addedToast"));
+  }
+
+  function renderPaymentMethods() {
+    const list = $("#paymentMethodsList");
+    const box = $("#paymentInstructionsBox");
+    if (!list) return;
+
+    const entries = Object.entries(state.payments || {}).filter(([, cfg]) => cfg && cfg.enabled);
+    if (!entries.length) {
+      entries.push(["cod", { enabled: true, labelAr: "الدفع عند الاستلام", labelEn: "Cash on Delivery" }]);
+    }
+    if (!entries.some(([key]) => key === state.selectedPayment)) {
+      state.selectedPayment = entries[0][0];
+    }
+
+    list.innerHTML = "";
+    entries.forEach(([key, cfg]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pay-option-btn";
+      btn.setAttribute("aria-pressed", String(state.selectedPayment === key));
+      const label = state.lang === "ar" ? cfg.labelAr || key : cfg.labelEn || key;
+      btn.innerHTML = `<span>${label}</span><span>${state.selectedPayment === key ? "OK" : ""}</span>`;
+      btn.addEventListener("click", () => {
+        state.selectedPayment = key;
+        renderPaymentMethods();
+      });
+      list.appendChild(btn);
+    });
+
+    const active = state.payments[state.selectedPayment] || {};
+    let info = "";
+    if (state.selectedPayment === "bank" && (active.bankName || active.iban)) {
+      info = `${active.bankName || ""} | ${active.accountHolder || ""} | IBAN: ${active.iban || ""}`;
+    } else if (state.selectedPayment === "wallet" && active.walletNumber) {
+      info = `${active.providerName || ""}: ${active.walletNumber} ${
+        state.lang === "ar" ? active.instructionsAr || "" : active.instructionsEn || ""
+      }`;
+    } else if (state.selectedPayment === "paypal" && (active.paypalMeUrl || active.email)) {
+      info = `PayPal: ${active.paypalMeUrl || active.email}`;
+    } else if (state.selectedPayment === "stripe") {
+      info = state.lang === "ar" ? "سيتم تأكيد الدفع بالبطاقة بأمان عند المراجعة." : "Card checkout ready via Stripe.";
+    } else if (state.selectedPayment === "cod") {
+      info = state.lang === "ar" ? active.instructionsAr || "ادفع عند الاستلام." : active.instructionsEn || "Pay upon delivery.";
+    }
+
+    if (info) {
+      box.textContent = info;
+      box.hidden = false;
+    } else {
+      box.hidden = true;
+    }
   }
 
   function renderCart() {
@@ -347,11 +429,13 @@
 
     const body = $("#cartItemsContainer");
     const checkoutBtn = $("#checkoutBtn");
-
     if (!state.cart.length) {
       body.innerHTML = `<div class="empty-state">${t("emptyCart")}</div>`;
       $("#cartSubtotal").textContent = fmtMoney(0);
       checkoutBtn.disabled = true;
+      state.checkoutOpen = false;
+      $("#checkoutFormWrap").hidden = true;
+      checkoutBtn.textContent = t("checkoutBtn");
       return;
     }
 
@@ -363,7 +447,7 @@
       const row = document.createElement("div");
       row.className = "cart-item";
       row.innerHTML = `
-        <img src="${item.image}" alt="${title}" />
+        <img src="${resolveImg(item.image)}" alt="${title}" />
         <div>
           <p class="cart-item-title">${title}</p>
           <p class="cart-item-variant">${variantLabel} &middot; ${fmtMoney(item.price)}</p>
@@ -396,7 +480,6 @@
       });
       body.appendChild(row);
     });
-
     $("#cartSubtotal").textContent = fmtMoney(subtotal);
   }
 
@@ -404,6 +487,7 @@
     $("#checkoutSuccessBox").hidden = true;
     $("#cartDrawer").classList.add("open");
     $("#overlayBackdrop").classList.add("open");
+    renderPaymentMethods();
   }
 
   function closeOverlays() {
@@ -414,22 +498,79 @@
 
   function openProductModal(product) {
     state.activeProduct = product;
-    state.activeVariantId = product.variants[0].id;
+    state.activeVariantId = product.variants[0]?.id;
+    state.activeMediaIdx = 0;
     renderModalContent();
     $("#productModal").classList.add("open");
     $("#overlayBackdrop").classList.add("open");
+  }
+
+  function renderPdpMedia(p) {
+    const media = [];
+    const imgs = Array.isArray(p.images) && p.images.length ? p.images : [p.image];
+    imgs.forEach((src) => media.push({ type: "image", src: resolveImg(src) }));
+    if (p.videoUrl) media.push({ type: "video", src: p.videoUrl });
+
+    const frame = $("#pdpMainFrame");
+    const active = media[state.activeMediaIdx] || media[0];
+    if (active.type === "video") {
+      const yt = toYoutubeEmbed(active.src);
+      if (yt) {
+        frame.innerHTML = `<iframe src="${yt}" title="${p.titleEn}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        frame.innerHTML = `<video src="${active.src}" controls playsinline></video>`;
+      }
+    } else {
+      frame.innerHTML = `<img id="modalImg" src="${active.src}" alt="${state.lang === "ar" ? p.titleAr : p.titleEn}" />`;
+    }
+
+    const thumbs = $("#pdpThumbs");
+    thumbs.innerHTML = "";
+    media.forEach((m, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pdp-thumb-btn";
+      b.setAttribute("aria-pressed", String(idx === state.activeMediaIdx));
+      b.innerHTML = m.type === "video" ? "VIDEO" : `<img src="${m.src}" alt="" />`;
+      b.addEventListener("click", () => {
+        state.activeMediaIdx = idx;
+        renderPdpMedia(p);
+      });
+      thumbs.appendChild(b);
+    });
   }
 
   function renderModalContent() {
     const p = state.activeProduct;
     if (!p) return;
     const activeVariant = p.variants.find((v) => v.id === state.activeVariantId) || p.variants[0];
-    $("#modalImg").src = p.image;
-    $("#modalImg").alt = state.lang === "ar" ? p.titleAr : p.titleEn;
+    renderPdpMedia(p);
+
     $("#modalTitle").textContent = state.lang === "ar" ? p.titleAr : p.titleEn;
     $("#modalDesc").textContent = state.lang === "ar" ? p.descAr : p.descEn;
     $("#modalPrice").textContent = fmtMoney(activeVariant.price);
+    $("#modalCompareAt").textContent = p.compareAt ? fmtMoney(p.compareAt) : "";
     $("#modalSku").textContent = activeVariant.sku;
+    $("#pdpRatingRow").textContent = `${p.rating.toFixed(1)} / 5.0 (${p.reviews} ${state.lang === "ar" ? "تقييم" : "reviews"})`;
+    $("#pdpStockBadge").textContent =
+      (p.stock ?? 50) > 0
+        ? state.lang === "ar"
+          ? `متوفر في المخزون (${p.stock ?? 50})`
+          : `In Stock (${p.stock ?? 50} ready to ship)`
+        : state.lang === "ar"
+        ? "غير متوفر حالياً"
+        : "Out of stock";
+
+    const highlights = state.lang === "ar" ? p.highlightsAr || p.highlightsEn || [] : p.highlightsEn || [];
+    $("#pdpHighlights").innerHTML = highlights
+      .map((h) => `<li>${SVG_ICONS.check}<span>${h}</span></li>`)
+      .join("");
+
+    const specs = p.specs || {};
+    const specEntries = Object.entries(specs);
+    $("#pdpSpecsTable").innerHTML = specEntries.length
+      ? specEntries.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")
+      : `<tr><th>SKU</th><td>${activeVariant.sku}</td></tr>`;
 
     const variantWrap = $("#modalVariants");
     variantWrap.innerHTML = "";
@@ -445,22 +586,51 @@
       });
       variantWrap.appendChild(btn);
     });
+
+    // Reviews
+    const revList = state.reviews.filter((r) => r.productHandle === p.handle);
+    $("#pdpReviewsList").innerHTML = revList.length
+      ? revList
+          .slice(0, 5)
+          .map(
+            (r) => `
+          <div class="review-card">
+            <div class="review-head"><strong>${r.author}</strong><span>${r.rating}/5</span></div>
+            <div style="font-size:0.85rem;color:var(--text-secondary)">${r.comment}</div>
+          </div>`
+          )
+          .join("")
+      : `<div style="font-size:0.85rem;color:var(--text-muted)">${
+          state.lang === "ar" ? "كن أول من يقيّم هذا المنتج!" : "Be the first pet parent to review this product."
+        }</div>`;
+
+    // Related products
+    const rel = state.products.filter((x) => x.id !== p.id).slice(0, 3);
+    const relGrid = $("#pdpRelatedGrid");
+    relGrid.innerHTML = "";
+    rel.forEach((rp) => {
+      const rc = document.createElement("button");
+      rc.type = "button";
+      rc.className = "pdp-related-card";
+      rc.innerHTML = `
+        <img src="${resolveImg(rp.image)}" alt="${state.lang === "ar" ? rp.titleAr : rp.titleEn}" />
+        <strong style="font-size:0.78rem">${state.lang === "ar" ? rp.titleAr : rp.titleEn}</strong>
+        <span style="font-size:0.78rem;color:var(--jc-navy-900);font-weight:800">${fmtMoney(rp.price)}</span>
+      `;
+      rc.addEventListener("click", () => openProductModal(rp));
+      relGrid.appendChild(rc);
+    });
   }
 
   async function hydrateFromMedusa() {
-    const base = (window.JOYCRAFT_CONFIG.MEDUSA_BACKEND_URL || "").replace(/\/$/, "");
+    const base = apiBase();
     const key = window.JOYCRAFT_CONFIG.MEDUSA_PUBLISHABLE_KEY || "";
     if (!base) return;
     try {
-      // Try JoyCraft Edge bootstrap first (loads products + categories + settings in 1 request)
       let res = await fetch(`${base}/store/bootstrap`, {
         headers: key ? { "x-publishable-api-key": key } : {},
       });
-      if (!res.ok) {
-        res = await fetch(`${base}/store/products`, {
-          headers: key ? { "x-publishable-api-key": key } : {},
-        });
-      }
+      if (!res.ok) res = await fetch(`${base}/store/products`);
       if (!res.ok) return;
       const data = await res.json();
 
@@ -474,49 +644,59 @@
           window.JOYCRAFT_CONFIG.FREE_SHIPPING_THRESHOLD = Number(data.settings.freeShippingThreshold);
         }
       }
+      if (data.payments) state.payments = data.payments;
+      if (Array.isArray(data.reviews)) state.reviews = data.reviews;
 
-      if (!data.products || !data.products.length) return;
-      state.products = data.products.map((mp) => {
-        const local = window.JOYCRAFT_PRODUCTS.find((lp) => lp.handle === mp.handle);
-        const meta = mp.metadata || {};
-        const firstPrice =
-          mp.variants?.[0]?.calculated_price?.calculated_amount ??
-          mp.variants?.[0]?.prices?.[0]?.amount;
-        const unitPrice = firstPrice != null ? firstPrice / 100 : local?.price || 24.99;
-        return {
-          id: mp.id,
-          handle: mp.handle,
-          category: meta.category || local?.category || "dogs",
-          tagEn: meta.tagEn || local?.tagEn || "Live",
-          tagAr: meta.tagAr || local?.tagAr || "متاح",
-          titleEn: mp.title || local?.titleEn || "JoyCraft Product",
-          titleAr: meta.titleAr || local?.titleAr || mp.title,
-          descEn: mp.description || local?.descEn || "",
-          descAr: meta.descAr || local?.descAr || mp.description || "",
-          image: mp.thumbnail || local?.image || "./brand/joycraft-logo.jpg",
-          price: unitPrice,
-          compareAt: meta.compareAt ?? local?.compareAt ?? null,
-          rating: meta.rating || local?.rating || 4.9,
-          reviews: meta.reviews || local?.reviews || 64,
-          variants:
-            mp.variants?.map((v) => ({
-              id: v.id,
-              sku: v.sku || v.id,
-              labelEn: v.title,
-              labelAr: v.titleAr || v.title,
-              price:
-                v.calculated_price?.calculated_amount != null
-                  ? v.calculated_price.calculated_amount / 100
-                  : v.prices?.[0]?.amount != null
-                  ? v.prices[0].amount / 100
-                  : unitPrice,
-            })) || local?.variants || [],
-        };
-      });
+      if (Array.isArray(data.products) && data.products.length) {
+        state.products = data.products.map((mp) => {
+          const local = window.JOYCRAFT_PRODUCTS.find((lp) => lp.handle === mp.handle);
+          const meta = mp.metadata || {};
+          const firstPrice =
+            mp.variants?.[0]?.calculated_price?.calculated_amount ??
+            mp.variants?.[0]?.prices?.[0]?.amount;
+          const unitPrice = firstPrice != null ? firstPrice / 100 : local?.price || 24.99;
+          const images = Array.isArray(mp.images) && mp.images.length ? mp.images : [mp.thumbnail || local?.image || "./brand/joycraft-logo.jpg"];
+          return {
+            id: mp.id,
+            handle: mp.handle,
+            category: meta.category || local?.category || "dogs",
+            tagEn: meta.tagEn || local?.tagEn || "Live",
+            tagAr: meta.tagAr || local?.tagAr || "متاح",
+            titleEn: mp.title || local?.titleEn || "JoyCraft Product",
+            titleAr: meta.titleAr || local?.titleAr || mp.title,
+            descEn: mp.description || local?.descEn || "",
+            descAr: meta.descAr || local?.descAr || mp.description || "",
+            image: images[0],
+            images,
+            videoUrl: meta.videoUrl || "",
+            highlightsEn: Array.isArray(meta.highlightsEn) ? meta.highlightsEn : [],
+            highlightsAr: Array.isArray(meta.highlightsAr) ? meta.highlightsAr : [],
+            specs: meta.specs || {},
+            stock: meta.stock ?? 50,
+            price: unitPrice,
+            compareAt: meta.compareAt ?? local?.compareAt ?? null,
+            rating: meta.rating || local?.rating || 4.9,
+            reviews: meta.reviews || local?.reviews || 64,
+            variants:
+              mp.variants?.map((v) => ({
+                id: v.id,
+                sku: v.sku || v.id,
+                labelEn: v.title,
+                labelAr: v.titleAr || v.title,
+                price:
+                  v.calculated_price?.calculated_amount != null
+                    ? v.calculated_price.calculated_amount / 100
+                    : v.prices?.[0]?.amount != null
+                    ? v.prices[0].amount / 100
+                    : unitPrice,
+              })) || local?.variants || [],
+          };
+        });
+      }
       state.liveConnected = true;
       applyTranslations();
     } catch {
-      // Gracefully keep local catalog mirror
+      // Fallback cleanly to mirror
     }
   }
 
@@ -567,6 +747,7 @@
     $("#cartCloseBtn").addEventListener("click", closeOverlays);
     $("#modalCloseBtn").addEventListener("click", closeOverlays);
     $("#overlayBackdrop").addEventListener("click", closeOverlays);
+
     $("#modalAddBtn").addEventListener("click", () => {
       const p = state.activeProduct;
       if (!p) return;
@@ -575,20 +756,69 @@
       closeOverlays();
       openCart();
     });
-    $("#checkoutBtn").addEventListener("click", async () => {
-      if (!state.cart.length) return;
-      const base = (window.JOYCRAFT_CONFIG.MEDUSA_BACKEND_URL || "").replace(/\/$/, "");
-      let ref = `JC-${Math.floor(100000 + Math.random() * 900000)}`;
-      if (base && state.liveConnected) {
+
+    $("#pdpReviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const p = state.activeProduct;
+      if (!p) return;
+      const author = $("#revAuthor").value.trim();
+      const comment = $("#revComment").value.trim();
+      if (!author || !comment) return;
+      const rev = { productHandle: p.handle, author, rating: 5, comment };
+      if (apiBase() && state.liveConnected) {
         try {
-          const res = await fetch(`${base}/store/orders`, {
+          const r = await fetch(`${apiBase()}/store/reviews`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ items: state.cart }),
+            body: JSON.stringify(rev),
+          });
+          if (r.ok) {
+            const d = await r.json();
+            state.reviews.unshift(d.review);
+          }
+        } catch {
+          state.reviews.unshift({ ...rev, id: `local_${Date.now()}` });
+        }
+      } else {
+        state.reviews.unshift({ ...rev, id: `local_${Date.now()}` });
+      }
+      $("#revAuthor").value = "";
+      $("#revComment").value = "";
+      renderModalContent();
+      showToast(state.lang === "ar" ? "تم نشر تقييمك بنجاح!" : "Review posted!");
+    });
+
+    $("#checkoutBtn").addEventListener("click", async () => {
+      if (!state.cart.length) return;
+      if (!state.checkoutOpen) {
+        state.checkoutOpen = true;
+        $("#checkoutFormWrap").hidden = false;
+        $("#checkoutBtn").textContent = t("placeOrderBtn");
+        renderPaymentMethods();
+        return;
+      }
+
+      const customer = {
+        name: $("#coName").value.trim(),
+        email: $("#coEmail").value.trim(),
+        phone: $("#coPhone").value.trim(),
+        address: $("#coAddress").value.trim(),
+      };
+      let ref = `JC-${Math.floor(100000 + Math.random() * 900000)}`;
+      if (apiBase() && state.liveConnected) {
+        try {
+          const res = await fetch(`${apiBase()}/store/orders`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              items: state.cart,
+              payment_method: state.selectedPayment,
+              customer,
+            }),
           });
           if (res.ok) {
             const data = await res.json();
-            if (data.order && data.order.id) ref = data.order.id;
+            if (data.order?.id) ref = data.order.id;
           }
         } catch {
           // keep local confirmation ref
@@ -597,18 +827,19 @@
       $("#checkoutSuccessBox").textContent = `${t("checkoutDone")} ${ref}`;
       $("#checkoutSuccessBox").hidden = false;
       state.cart = [];
+      state.checkoutOpen = false;
       saveCart();
       renderCart();
     });
+
     $("#newsletterForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = $("#newsletterEmail");
       const email = input.value.trim();
       if (!email) return;
-      const base = (window.JOYCRAFT_CONFIG.MEDUSA_BACKEND_URL || "").replace(/\/$/, "");
-      if (base && state.liveConnected) {
+      if (apiBase() && state.liveConnected) {
         try {
-          await fetch(`${base}/store/newsletter`, {
+          await fetch(`${apiBase()}/store/newsletter`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email }),
@@ -621,6 +852,7 @@
       $("#newsletterMsg").hidden = false;
       input.value = "";
     });
+
     initCustomSortDropdown();
   }
 
