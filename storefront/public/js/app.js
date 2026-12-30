@@ -452,11 +452,29 @@
     const key = window.JOYCRAFT_CONFIG.MEDUSA_PUBLISHABLE_KEY || "";
     if (!base) return;
     try {
-      const res = await fetch(`${base}/store/products`, {
+      // Try JoyCraft Edge bootstrap first (loads products + categories + settings in 1 request)
+      let res = await fetch(`${base}/store/bootstrap`, {
         headers: key ? { "x-publishable-api-key": key } : {},
       });
+      if (!res.ok) {
+        res = await fetch(`${base}/store/products`, {
+          headers: key ? { "x-publishable-api-key": key } : {},
+        });
+      }
       if (!res.ok) return;
       const data = await res.json();
+
+      if (Array.isArray(data.categories) && data.categories.length) {
+        window.JOYCRAFT_CATEGORIES = data.categories;
+      }
+      if (data.settings) {
+        if (data.settings.announcementEn) I18N.en.announcement = data.settings.announcementEn;
+        if (data.settings.announcementAr) I18N.ar.announcement = data.settings.announcementAr;
+        if (data.settings.freeShippingThreshold != null) {
+          window.JOYCRAFT_CONFIG.FREE_SHIPPING_THRESHOLD = Number(data.settings.freeShippingThreshold);
+        }
+      }
+
       if (!data.products || !data.products.length) return;
       state.products = data.products.map((mp) => {
         const local = window.JOYCRAFT_PRODUCTS.find((lp) => lp.handle === mp.handle);
